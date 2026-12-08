@@ -64,3 +64,7 @@ data/raw/*
 data/cache/*
 !data/cache/.gitkeep
 
+
+# DuckDB database (rebuilt from data/processed by sql/build_database.py)
+data/*.duckdb
+data/*.duckdb.wal
