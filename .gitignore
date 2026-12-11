@@ -64,3 +64,7 @@ data/raw/*
 data/cache/*
 !data/cache/.gitkeep
 
+
+# Local development settings
+.cursor/
+.claude/
