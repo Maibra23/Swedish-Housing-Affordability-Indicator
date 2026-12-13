@@ -134,6 +134,35 @@ and phone width; install it with `pip install -e ".[dev]"` and
 while working, `pytest -m "not browser and not network"` skips the browser and live-API
 tests and takes about a minute; run the full suite before deploying.
 
+## Query it with SQL
+
+Every processed table also loads into a [DuckDB](https://duckdb.org) database, so the figures
+in **What you will see** can be reproduced in plain SQL. The Parquet files stay the source
+of truth; the database is a rebuildable, git-ignored copy.
+
+```bash
+pip install -e ".[sql]"
+python sql/build_database.py --check     # builds data/shai.duckdb and runs every query
+duckdb data/shai.duckdb                   # or open it in the DuckDB CLI / DBeaver
+```
+
+| Query | Question | SQL used |
+|---|---|---|
+| [01](sql/queries/01_national_summary.sql) | How affordable is Sweden each year? | `GROUP BY`, `FILTER` |
+| [02](sql/queries/02_least_and_most_affordable.sql) | Least and most affordable kommuner | two `ROW_NUMBER()` windows |
+| [03](sql/queries/03_kommun_history.sql) | One kommun year by year | `LAG` window |
+| [04](sql/queries/04_formula_agreement.sql) | Do formulas B and C agree? | `PIVOT` cross tabulation |
+| [05](sql/queries/05_cash_flow_vs_bank.sql) | How much larger is C than A? | ratio of aggregates |
+| [06](sql/queries/06_largest_change.sql) | Where has it worsened most since 2014? | `FIRST_VALUE`, `LAST_VALUE`, named `WINDOW` |
+| [07](sql/queries/07_lan_summary.sql) | How are strained kommuner spread over the län? | join, `GROUP BY ROLLUP` |
+| [08](sql/queries/08_projection_scenarios.sql) | Each län in 2025 under three rates | `PIVOT` |
+| [09](sql/queries/09_rate_and_index.sql) | How closely does the index follow the rate? | `LAG`, `corr()` window |
+| [10](sql/queries/10_data_quality.sql) | How much rests on imputed inputs? | `FILTER` shares |
+
+The schema is in [sql/schema.sql](sql/schema.sql): the processed tables, `lan` and `kommun`
+lookup tables, and a `risk_label` macro for the class labels. `tests/test_sql_layer.py`
+checks the SQL answers against the engine's output and the figures in this README.
+
 ## Contributing
 
 Through [GitHub

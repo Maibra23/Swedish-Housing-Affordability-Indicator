@@ -41,6 +41,12 @@ pipeline = [
     "requests>=2.31.0",
 ]
 
+# The SQL layer in sql/: a DuckDB copy of data/processed and the queries.
+#     pip install -e ".[sql]"
+sql = [
+    "duckdb>=1.1.0",
+]
+
 # Test suite. scipy backs the normality tests behind decision D6.
 #     pip install -e ".[dev]"
 # playwright backs tests/test_browser_render.py, which checks the rendered DOM;
@@ -50,6 +56,7 @@ dev = [
     "pytest-cov>=5.0.0",
     "scipy>=1.11.0",
     "playwright>=1.40.0",
+    "duckdb>=1.1.0",
 ]
 
 # `src` is a namespace package imported as `src.*` from the repository root,
