@@ -92,7 +92,10 @@ def server() -> str:
 def test_no_legend_label_is_clipped(server: str) -> None:
     """Every legend glyph must fit inside the box Plotly clipped it to."""
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        try:
+            browser = pw.chromium.launch()
+        except Exception as exc:  # noqa: BLE001 - a missing browser build is a skip, not a failure
+            pytest.skip(f"Chromium not available: {exc}")
         page = browser.new_page(viewport={"width": 1500, "height": 1000})
         try:
             page.goto(f"{server}/Kommun_djupanalys", wait_until="networkidle", timeout=90_000)
