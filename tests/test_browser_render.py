@@ -105,6 +105,18 @@ def browser():
         chromium.close()
 
 
+def _sidebar_open(sidebar) -> bool:
+    """Whether the sidebar is expanded, on Streamlit before and after 1.68.
+
+    Older releases set `aria-expanded`; 1.68 replaced it with `data-collapsed`.
+    """
+    if sidebar is None:
+        return False
+    if sidebar.get_attribute("aria-expanded") is not None:
+        return sidebar.get_attribute("aria-expanded") == "true"
+    return sidebar.get_attribute("data-collapsed") == "false"
+
+
 def _open(browser, base_url: str, path: str, viewport: dict):
     page = browser.new_page(viewport=viewport)
     page.goto(base_url + path, wait_until="networkidle", timeout=READY_TIMEOUT_MS)
@@ -138,8 +150,7 @@ def test_phone_page_opens_on_content(browser, base_url: str, key: str) -> None:
         width = page.evaluate("() => document.documentElement.scrollWidth")
         assert width <= PHONE["width"] + 2, f"page scrolls sideways ({width}px)"
         sidebar = page.query_selector('[data-testid="stSidebar"]')
-        expanded = sidebar.get_attribute("aria-expanded") if sidebar else "false"
-        assert expanded != "true", "sidebar covers the page on first load (A-08)"
+        assert not _sidebar_open(sidebar), "sidebar covers the page on first load (A-08)"
     finally:
         page.close()
 
@@ -158,7 +169,7 @@ def test_phone_can_open_the_sidebar(browser, base_url: str) -> None:
         toggle.click()
         page.wait_for_timeout(1500)
         sidebar = page.query_selector('[data-testid="stSidebar"]')
-        assert sidebar.get_attribute("aria-expanded") == "true"
+        assert _sidebar_open(sidebar)
         assert page.is_visible("text=Kontantinsatsanalys")
     finally:
         page.close()
