@@ -235,6 +235,14 @@ section[data-testid="stSidebar"] .shai-risk-legend-row span:not(.shai-risk-legen
 }
 
 /* ---- Sidebar pills/chips ---- */
+/* Inline code. Streamlit's dark theme paints `code` a green that belongs to no
+   token here, and it reached the page wherever Markdown used backticks: the
+   footer version badge, the methodology formulas, the variable names in the
+   source tables. One rule, so a green never means anything by accident. */
+[data-testid="stMain"] code, [data-testid="stSidebar"] code {
+    color: #C9D8E8;
+}
+
 /* st.pills markup differs by Streamlit version, and Streamlit Cloud installs the
    newest release the requirement allows, so every rule names both shapes:
      1.55:  <button kind="pills|pillsActive">, selection only in `kind`
