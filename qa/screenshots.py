@@ -12,6 +12,13 @@ screenshot shows what that suite asserts on: the script state is `notRunning`,
 the footer every page draws last is attached, and Plotly and Leaflet have had
 `SETTLE_MS` to lay out. Waiting for `networkidle` alone photographs a half-drawn
 map.
+
+`full_page=True` is not enough on its own. Streamlit scrolls inside
+`[data-testid="stMain"]`, not on the document, so the page Playwright measures
+is exactly one viewport tall and the screenshot stops at the fold. The viewport
+is therefore grown to the container's own scroll height and the page given a
+moment to re-lay-out before the shot, which is also what makes the phone-width
+images show more than the header.
 """
 
 from __future__ import annotations
@@ -39,6 +46,17 @@ PAGES = {
 VIEWPORTS = {"1440x900": {"width": 1440, "height": 900}, "390x844": {"width": 390, "height": 844}}
 SETTLE_MS = 2500
 READY_TIMEOUT_MS = 90_000
+#: Chromium refuses a screenshot past roughly 16 384 px, and nothing readable
+#: lives below that anyway.
+MAX_HEIGHT = 16_000
+
+#: The scrolling element is Streamlit's main container, not the document.
+SCROLL_HEIGHT_JS = """
+() => {
+  const main = document.querySelector('[data-testid="stMain"]');
+  return main ? main.scrollHeight : document.body.scrollHeight;
+}
+"""
 
 
 def _free_port() -> int:
@@ -89,6 +107,11 @@ def main(label: str) -> None:
                     page.wait_for_selector(".shai-footer-note", state="attached",
                                            timeout=READY_TIMEOUT_MS)
                     page.wait_for_timeout(SETTLE_MS)
+                    full = page.evaluate(SCROLL_HEIGHT_JS)
+                    height = max(viewport["height"], min(int(full) + 40, MAX_HEIGHT))
+                    if height > viewport["height"]:
+                        page.set_viewport_size({"width": viewport["width"], "height": height})
+                        page.wait_for_timeout(SETTLE_MS)
                     page.screenshot(path=str(out / f"{name}_{size}.png"), full_page=True)
                     print(f"  {name} {size}")
                     page.close()
