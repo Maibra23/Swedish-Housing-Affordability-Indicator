@@ -15,8 +15,8 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
 
 /* ---- Hero ---- */
 .shai-hero {
-    background: linear-gradient(135deg, #0B1F3F 0%, #1B2A4A 55%, #0F2847 100%);
-    border: 1px solid #C4A35A;
+    background: linear-gradient(135deg, #0E2742 0%, #0E2742 55%, #0E2742 100%);
+    border: 1px solid #FFD84D;
     border-radius: 6px;
     padding: var(--shai-hero-pad-top) 2rem 2rem 2rem;
 }
@@ -29,7 +29,7 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    color: #C4A35A;
+    color: #FFD84D;
     padding-left: var(--shai-brand-bar-offset);
     margin-bottom: 12px;
     margin-top: 20px;
@@ -58,7 +58,7 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
 }
 [data-testid="stMain"] [data-testid="stMarkdown"] .shai-hero .shai-hero-eyebrow,
 [data-testid="stMain"] .shai-hero .shai-hero-eyebrow {
-    color: #C4A35A !important;
+    color: #FFD84D !important;
 }
 [data-testid="stMain"] [data-testid="stMarkdown"] .shai-hero h1.shai-headline,
 [data-testid="stMain"] .shai-hero h1.shai-headline {
@@ -70,23 +70,23 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
 }
 [data-testid="stMain"] [data-testid="stMarkdown"] .shai-hero a,
 [data-testid="stMain"] .shai-hero a {
-    color: #E8D5A0 !important;
+    color: #FFD84D !important;
 }
 
 /* ---- Stat strip ---- */
 .shai-stat-strip {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border: 1px solid #EEF0F3;
-    border-top: 3px solid #C4A35A;
+    border: 1px solid #6E8DAF;
+    border-top: 3px solid #FFD84D;
     border-radius: 0 0 6px 6px;
-    background: #FFFFFF;
+    background: #1B4066;
     margin-top: -1px;
     margin-bottom: 32px;
 }
 .shai-stat-cell {
     padding: 20px 24px;
-    border-right: 1px solid #EEF0F3;
+    border-right: 1px solid #6E8DAF;
 }
 .shai-stat-cell:last-child { border-right: none; }
 .shai-stat-label {
@@ -95,20 +95,20 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #6B7280;
+    color: #C9D8E8;
     margin-bottom: 6px;
 }
 .shai-stat-value {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 24px;
     font-weight: 700;
-    color: #1A1A2E;
+    color: #FFFFFF;
     line-height: 1.1;
 }
 .shai-stat-unit {
     font-family: 'Source Sans 3', sans-serif;
     font-size: 12px;
-    color: #9CA3AF;
+    color: #B4C7DA;
     margin-top: 4px;
 }
 
@@ -122,25 +122,25 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: var(--shai-label-track);
-    color: #C4A35A;
+    color: #FFD84D;
     margin-bottom: 12px;
 }
 .shai-card-light {
-    background: #FFFFFF;
-    border: 1px solid #EEF0F3;
+    background: #1B4066;
+    border: 1px solid #6E8DAF;
     border-radius: 4px;
     padding: 24px 28px;
 }
 .shai-body {
     font-size: 15px;
-    color: #1A1A2E;
+    color: #FFFFFF;
     line-height: 1.65;
     max-width: 68ch;
     margin-bottom: 12px;
 }
 .shai-body-secondary {
     font-size: 14px;
-    color: #6B7280;
+    color: #C9D8E8;
     line-height: 1.6;
     max-width: 68ch;
 }
@@ -154,14 +154,14 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
 }
 .shai-weight-name {
     font-size: 13px;
-    color: #1A1A2E;
+    color: #FFFFFF;
     min-width: 180px;
     font-weight: 500;
 }
 .shai-weight-bar-wrap {
     flex: 1;
     height: 10px;
-    background: #EEF0F3;
+    background: #6E8DAF;
     border-radius: 3px;
     overflow: hidden;
 }
@@ -173,7 +173,7 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
 .shai-weight-pct {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
-    color: #6B7280;
+    color: #C9D8E8;
     min-width: 36px;
     text-align: right;
 }
@@ -192,9 +192,9 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
 }
 .shai-step {
     flex: 1;
-    background: #FFFFFF;
-    border: 1px solid #EEF0F3;
-    border-left: 3px solid #C4A35A;
+    background: #1B4066;
+    border: 1px solid #6E8DAF;
+    border-left: 3px solid #FFD84D;
     border-radius: 4px;
     padding: 20px;
     transition: box-shadow 0.2s;
@@ -205,7 +205,7 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
 .shai-step-num {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
-    color: #C4A35A;
+    color: #FFD84D;
     font-weight: 600;
     margin-bottom: 8px;
 }
@@ -213,12 +213,12 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     font-family: 'Source Sans 3', sans-serif;
     font-size: 15px;
     font-weight: 700;
-    color: #1A1A2E;
+    color: #FFFFFF;
     margin-bottom: 8px;
 }
 .shai-step-text {
     font-size: 13px;
-    color: #6B7280;
+    color: #C9D8E8;
     line-height: 1.5;
 }
 .shai-step-connector {
@@ -233,9 +233,9 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
 
 /* ---- Navigation cards (landing) ---- */
 .shai-nav-card {
-    background: #FFFFFF;
-    border: 1px solid #EEF0F3;
-    border-left: 3px solid #C4A35A;
+    background: #1B4066;
+    border: 1px solid #6E8DAF;
+    border-left: 3px solid #FFD84D;
     border-radius: 4px;
     padding: 20px;
     min-height: 140px;
@@ -260,41 +260,41 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     align-items: center;
     justify-content: center;
     font-size: 22px;
-    background: #F7F8FA;
+    background: #1B4066;
     border-radius: 6px;
 }
 .shai-nav-tag {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 9px;
     text-transform: uppercase;
-    color: #9CA3AF;
+    color: #B4C7DA;
     letter-spacing: 0.5px;
 }
 .shai-nav-title {
     font-family: 'Source Sans 3', sans-serif;
     font-size: 15px;
     font-weight: 700;
-    color: #1A1A2E;
+    color: #FFFFFF;
     margin-bottom: 6px;
 }
 .shai-nav-desc {
     font-size: 13px;
-    color: #6B7280;
+    color: #C9D8E8;
     line-height: 1.5;
 }
 
 /* ---- Credibility block ---- */
 .shai-cred {
-    border: 1px solid #EEF0F3;
+    border: 1px solid #6E8DAF;
     border-radius: 4px;
     padding: 24px;
     text-align: center;
     margin: 32px 0;
-    background: #FFFFFF;
+    background: #1B4066;
 }
 .shai-cred-meta {
     font-size: 12px;
-    color: #9CA3AF;
+    color: #B4C7DA;
 }
 
 """

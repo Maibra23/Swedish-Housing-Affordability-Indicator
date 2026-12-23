@@ -70,8 +70,8 @@ def test_no_copy_claims_the_opposite_orientation() -> None:
 
 def test_risk_class_direction_is_stated_consistently() -> None:
     """`hog` must always be the least affordable end, never the most."""
-    assert "Grön = låg risk" in ALL_COPY, "the map legend no longer names the green end"
-    assert "röd = hög risk" in ALL_COPY.lower(), "the map legend no longer names the red end"
+    assert "Blå = låg risk" in ALL_COPY, "the map legend no longer names the blue end"
+    assert "orange = hög risk" in ALL_COPY.lower(), "the map legend no longer names the orange end"
 
 
 # ── Limitation references must resolve ───────────────────────────────

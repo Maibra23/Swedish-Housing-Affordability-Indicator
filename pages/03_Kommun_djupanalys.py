@@ -161,8 +161,8 @@ def _build_projection_chart(
     fig.add_trace(go.Scatter(
         x=hist_data["year"], y=hist_data["version_c"],
         mode="lines+markers", name=L("kd.serie_kommunen"),
-        line=dict(color=COLORS["primary"], width=2.5),
-        marker=dict(size=6, color=COLORS["primary"]),
+        line=dict(color=COLORS["text_primary"], width=2.5),
+        marker=dict(size=6, color=COLORS["text_primary"]),
         hovertemplate=L("kd.projektion_hover"),
     ))
 

@@ -5,12 +5,12 @@ gatherUsageStats = false
 showSidebarNavigation = false
 
 [theme]
-base = "light"
+base = "dark"
 # primaryColor drives Streamlit's own widget accents (pills, sliders, focus
 # rings). It should match the accent token, not the brand navy: navy on navy
 # leaves a selected pill indistinguishable from an unselected one. See T3.12.
-primaryColor = "#C4A35A"
-backgroundColor = "#F7F8FA"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1A1A2E"
+primaryColor = "#FFD84D"
+backgroundColor = "#16385C"
+secondaryBackgroundColor = "#1B4066"
+textColor = "#FFFFFF"
 font = "Source Sans 3, sans-serif"

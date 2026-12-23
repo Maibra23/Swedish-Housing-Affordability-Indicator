@@ -15,7 +15,7 @@ CSS = """/* Purpose panel — the "what is this page for" block that opens Sida 
 .shai-purpose-body {
     font-size: 14.5px;
     line-height: 1.62;
-    color: #6B7280;
+    color: #C9D8E8;
     margin-top: 8px;
 }
 .shai-purpose-body p { margin: 0 0 10px; }
@@ -25,7 +25,7 @@ CSS = """/* Purpose panel — the "what is this page for" block that opens Sida 
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #9CA3AF;
+    color: #B4C7DA;
     margin-top: 16px;
 }
 .shai-purpose-when {
@@ -33,7 +33,7 @@ CSS = """/* Purpose panel — the "what is this page for" block that opens Sida 
     padding-left: 18px;
     font-size: 14px;
     line-height: 1.6;
-    color: #6B7280;
+    color: #C9D8E8;
 }
 .shai-purpose-when li { margin-bottom: 4px; }
 .shai-purpose-when li:last-child { margin-bottom: 0; }

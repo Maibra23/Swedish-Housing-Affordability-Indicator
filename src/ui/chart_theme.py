@@ -19,10 +19,10 @@ MONO_FONT = "'IBM Plex Mono', monospace"
 
 # Chart color palette — 8 distinct colors for multi-series charts
 CHART_PALETTE = [
-    "#4A6FA5",  # blue (secondary)
-    "#2E7D5B",  # green (low risk)
-    "#C4A35A",  # gold (accent)
-    "#B94A48",  # red (high risk)
+    "#A9D3F5",  # blue (secondary)
+    "#8EC5F0",  # green (low risk)
+    "#FFD84D",  # gold (accent)
+    "#F39A72",  # red (high risk)
     "#7B68A8",  # purple
     "#D4785A",  # coral
     "#3D8B6E",  # teal

@@ -256,7 +256,7 @@ with col_chart:
         fig.add_trace(go.Bar(
             x=["Basfall", "Scenario"],
             y=[result["baseline_v_c"], result["scenario_v_c"]],
-            marker_color=[COLORS["primary"], COLORS["accent"]],
+            marker_color=[COLORS["text_tertiary"], COLORS["accent"]],
             marker_line_width=0,
             text=[
                 format_dec(result["baseline_v_c"]),

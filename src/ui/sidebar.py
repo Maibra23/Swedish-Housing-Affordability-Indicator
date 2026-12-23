@@ -136,15 +136,15 @@ def render_sidebar() -> dict:
         <div class="shai-control-label">Riskfilter</div>
         <div class="shai-risk-legend">
             <div class="shai-risk-legend-row">
-                <span class="shai-risk-legend-dot" style="background:#2E7D5B;"></span>
+                <span class="shai-risk-legend-dot" style="background:#8EC5F0;"></span>
                 <span>Låg risk</span>
             </div>
             <div class="shai-risk-legend-row">
-                <span class="shai-risk-legend-dot" style="background:#D4A03C;"></span>
+                <span class="shai-risk-legend-dot" style="background:#E8DDB5;"></span>
                 <span>Medelrisk</span>
             </div>
             <div class="shai-risk-legend-row">
-                <span class="shai-risk-legend-dot" style="background:#B94A48;"></span>
+                <span class="shai-risk-legend-dot" style="background:#F39A72;"></span>
                 <span>Hög risk</span>
             </div>
         </div>

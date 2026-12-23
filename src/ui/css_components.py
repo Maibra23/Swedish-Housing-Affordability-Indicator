@@ -15,7 +15,7 @@ CSS = """/* ---- Page header (full row) ---- */
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    border-bottom: 1.5px solid #EEF0F3;
+    border-bottom: 1.5px solid #6E8DAF;
     padding-bottom: 20px;
     margin-bottom: 24px;
 }
@@ -27,7 +27,7 @@ CSS = """/* ---- Page header (full row) ---- */
     font-family: 'Source Sans 3', sans-serif;
     font-size: 36px;
     font-weight: 300;
-    color: #9CA3AF;
+    color: #B4C7DA;
     line-height: 1;
 }
 .shai-year-label {
@@ -35,7 +35,7 @@ CSS = """/* ---- Page header (full row) ---- */
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #9CA3AF;
+    color: #B4C7DA;
     margin-top: 4px;
 }
 
@@ -46,14 +46,14 @@ CSS = """/* ---- Page header (full row) ---- */
     font-size: var(--shai-label-upper);
     text-transform: uppercase;
     letter-spacing: var(--shai-label-track);
-    color: #C4A35A;
+    color: #FFD84D;
     margin-bottom: 4px;
 }
 .shai-page-title {
     font-family: 'Source Sans 3', sans-serif;
     font-weight: 700;
     font-size: 28px;
-    color: #1A1A2E;
+    color: #FFFFFF;
     margin: 0 0 4px 0;
     line-height: 1.2;
 }
@@ -61,14 +61,14 @@ CSS = """/* ---- Page header (full row) ---- */
     font-family: 'Source Sans 3', sans-serif;
     font-weight: 400;
     font-size: 14px;
-    color: #6B7280;
+    color: #C9D8E8;
     margin-bottom: 0;
 }
 
 /* ---- KPI card ---- */
 .shai-kpi-card {
-    background: #FFFFFF;
-    border: 1px solid #EEF0F3;
+    background: #1B4066;
+    border: 1px solid #6E8DAF;
     border-radius: 4px;
     padding: 22px 24px;
     position: relative;
@@ -80,10 +80,10 @@ CSS = """/* ---- Page header (full row) ---- */
     left: 0; top: 0; bottom: 0;
     width: 3px;
 }
-.shai-kpi-card.variant-default::before { background: #0B1F3F; }
-.shai-kpi-card.variant-accent::before  { background: #C4A35A; }
-.shai-kpi-card.variant-danger::before  { background: #B94A48; }
-.shai-kpi-card.variant-success::before { background: #2E7D5B; }
+.shai-kpi-card.variant-default::before { background: #0E2742; }
+.shai-kpi-card.variant-accent::before  { background: #FFD84D; }
+.shai-kpi-card.variant-danger::before  { background: #F39A72; }
+.shai-kpi-card.variant-success::before { background: #8EC5F0; }
 
 .shai-kpi-label {
     font-family: 'Source Sans 3', sans-serif;
@@ -91,7 +91,7 @@ CSS = """/* ---- Page header (full row) ---- */
     font-size: 10.5px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #6B7280;
+    color: #C9D8E8;
     margin-bottom: 8px;
 }
 .shai-kpi-value {
@@ -101,14 +101,14 @@ CSS = """/* ---- Page header (full row) ---- */
        left too little room for the value, so the unit broke mid-word and
        "47 252 SEK" rendered as "47 252 S" above a stray "EK". */
     font-size: clamp(18px, 2.3vw, 32px);
-    color: #1A1A2E;
+    color: #FFFFFF;
     font-variant-numeric: tabular-nums;
     line-height: 1.15;
 }
 .shai-kpi-unit {
     font-size: 14px;
     font-weight: 400;
-    color: #6B7280;
+    color: #C9D8E8;
     margin-left: 4px;
 }
 .shai-kpi-delta {
@@ -123,9 +123,9 @@ CSS = """/* ---- Page header (full row) ---- */
    Direction picks the arrow; sentiment picks the colour. They are separate
    because whether "up" is good depends on the metric, not on the arithmetic.
    Colouring by direction alone showed a falling affordability index in green. */
-.shai-kpi-delta.shai-mood-good    { color: #2E7D5B; }
-.shai-kpi-delta.shai-mood-bad     { color: #B94A48; }
-.shai-kpi-delta.shai-mood-neutral { color: #6B7280; }
+.shai-kpi-delta.shai-mood-good    { color: #8EC5F0; }
+.shai-kpi-delta.shai-mood-bad     { color: #F39A72; }
+.shai-kpi-delta.shai-mood-neutral { color: #C9D8E8; }
 .shai-kpi-card--tipped { cursor: help; }
 
 /* ---- Streamlit metric widget: wrap long values rather than clipping them ----
@@ -155,8 +155,8 @@ CSS = """/* ---- Page header (full row) ---- */
 
 /* ---- Generic card ---- */
 .shai-card {
-    background: #FFFFFF;
-    border: 1px solid #EEF0F3;
+    background: #1B4066;
+    border: 1px solid #6E8DAF;
     border-radius: 4px;
     padding: 22px 24px;
     margin-bottom: 16px;
@@ -165,7 +165,7 @@ CSS = """/* ---- Page header (full row) ---- */
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    border-bottom: 1px solid #EEF0F3;
+    border-bottom: 1px solid #6E8DAF;
     padding-bottom: 14px;
     margin-bottom: 16px;
 }
@@ -173,27 +173,27 @@ CSS = """/* ---- Page header (full row) ---- */
     font-family: 'Source Sans 3', sans-serif;
     font-weight: 700;
     font-size: 15px;
-    color: #1A1A2E;
+    color: #FFFFFF;
 }
 .shai-card-subtitle {
     font-family: 'Source Sans 3', sans-serif;
     font-weight: 400;
     font-size: 12px;
-    color: #6B7280;
+    color: #C9D8E8;
     margin-top: 2px;
 }
 .shai-card-tag {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 9.5px;
     text-transform: uppercase;
-    color: #9CA3AF;
+    color: #B4C7DA;
     letter-spacing: 0.5px;
 }
 
 /* ---- Streamlit container as card ---- */
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: #FFFFFF;
-    border: 1px solid #EEF0F3 !important;
+    background: #1B4066;
+    border: 1px solid #6E8DAF !important;
     border-radius: 4px;
 }
 
@@ -211,17 +211,17 @@ CSS = """/* ---- Page header (full row) ---- */
 .shai-risk-pill.lag {
     background: rgba(46, 125, 91, 0.12);
     border: 1px solid rgba(46, 125, 91, 0.30);
-    color: #2E7D5B;
+    color: #8EC5F0;
 }
 .shai-risk-pill.medel {
     background: rgba(212, 160, 60, 0.12);
     border: 1px solid rgba(212, 160, 60, 0.30);
-    color: #D4A03C;
+    color: #E8DDB5;
 }
 .shai-risk-pill.hog {
     background: rgba(185, 74, 72, 0.12);
     border: 1px solid rgba(185, 74, 72, 0.30);
-    color: #B94A48;
+    color: #F39A72;
 }
 
 /* ---- Table styling ---- */
@@ -236,8 +236,8 @@ CSS = """/* ---- Page header (full row) ---- */
     font-size: 10.5px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #6B7280;
-    border-bottom: 1.5px solid #0B1F3F;
+    color: #C9D8E8;
+    border-bottom: 1.5px solid #FFFFFF;
     padding: 8px 12px;
     text-align: left;
 }
@@ -246,8 +246,8 @@ CSS = """/* ---- Page header (full row) ---- */
 }
 .shai-table tbody td {
     padding: 8px 12px;
-    border-bottom: 1px solid #EEF0F3;
-    color: #1A1A2E;
+    border-bottom: 1px solid #6E8DAF;
+    color: #FFFFFF;
 }
 .shai-table tbody td.shai-num {
     text-align: right;
@@ -257,14 +257,14 @@ CSS = """/* ---- Page header (full row) ---- */
 }
 .shai-table tbody td.shai-kommun-name {
     font-weight: 600;
-    color: #0B1F3F;
+    color: #FFFFFF;
 }
 .shai-table tbody td.shai-rank-cell {
     width: 40px;
     text-align: center;
 }
 .shai-table tbody tr:hover {
-    background: #F9FAFB;
+    background: #26507B;
 }
 
 /* ---- Footer note ---- */
@@ -274,16 +274,16 @@ CSS = """/* ---- Page header (full row) ---- */
     justify-content: center;
     gap: 16px;
     font-size: 11px;
-    color: #9CA3AF;
+    color: #B4C7DA;
     padding: 12px 0;
-    border-top: 1px solid #EEF0F3;
+    border-top: 1px solid #6E8DAF;
     margin-top: 32px;
 }
 .shai-footer-note code {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
-    background: #F7F8FA;
-    border: 1px solid #EEF0F3;
+    background: #1B4066;
+    border: 1px solid #6E8DAF;
     padding: 2px 6px;
     border-radius: 3px;
 }
@@ -294,7 +294,7 @@ CSS = """/* ---- Page header (full row) ---- */
 .shai-explanation {
     font-size: 12.5px;
     line-height: 1.55;
-    color: #6B7280;
+    color: #C9D8E8;
     margin: 6px 0 2px 0;
     max-width: 78ch;
 }
@@ -309,16 +309,16 @@ CSS = """/* ---- Page header (full row) ---- */
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    border: 1px solid #C4A35A;
+    border: 1px solid #FFD84D;
     background: transparent;
-    color: #C4A35A;
+    color: #FFD84D;
     font-size: 11px;
     line-height: 1;
     cursor: help;
     padding: 0;
 }
 
-.shai-help-mark:focus-visible { outline: 2px solid #C4A35A; outline-offset: 2px; }
+.shai-help-mark:focus-visible { outline: 2px solid #FFD84D; outline-offset: 2px; }
 
 .shai-help-pop {
     position: absolute;
@@ -328,13 +328,13 @@ CSS = """/* ---- Page header (full row) ---- */
     min-width: 240px;
     max-width: 340px;
     padding: 10px 12px;
-    background: #FFFFFF;
-    border: 1px solid #E3E6EC;
+    background: #1B4066;
+    border: 1px solid #6E8DAF;
     border-radius: 6px;
     box-shadow: 0 6px 18px rgba(11, 31, 63, 0.12);
     font-size: 12px;
     line-height: 1.5;
-    color: #1A1A2E;
+    color: #FFFFFF;
     opacity: 0;
     visibility: hidden;
     transition: opacity 120ms ease;
@@ -347,7 +347,7 @@ CSS = """/* ---- Page header (full row) ---- */
 .shai-help-pop dl { margin: 0; }
 .shai-help-pop dt { font-weight: 600; margin-top: 6px; }
 .shai-help-pop dt:first-child { margin-top: 0; }
-.shai-help-pop dd { margin: 2px 0 0 0; color: #6B7280; }
+.shai-help-pop dd { margin: 2px 0 0 0; color: #C9D8E8; }
 
 /* ---- Data vintage badge (T3.6) ---- */
 /* Finding C: the app used to claim freshness from the clock. This states the
@@ -357,11 +357,11 @@ CSS = """/* ---- Page header (full row) ---- */
     align-items: center;
     gap: 7px;
     padding: 3px 10px;
-    border: 1px solid #E3E6EC;
+    border: 1px solid #6E8DAF;
     border-radius: 999px;
-    background: #FFFFFF;
+    background: #1B4066;
     font-size: 11.5px;
-    color: #6B7280;
+    color: #C9D8E8;
     letter-spacing: 0.01em;
 }
 
@@ -369,7 +369,7 @@ CSS = """/* ---- Page header (full row) ---- */
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #2E7D5B;
+    background: #8EC5F0;
 }
 
 /* County chips in the Sida 02 selector: BaseWeb caps tag width and cuts the

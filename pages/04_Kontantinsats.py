@@ -49,6 +49,7 @@ from src.kontantinsats.income import EARNERS_BY_HOUSEHOLD_TYPE, household_income
 from src.kontantinsats.assumptions import render_assumptions
 from src.kontantinsats.margin_control import render_margin_control
 from src.kontantinsats.insight import render_insight
+from src.kontantinsats.ritning_section import render_ritning
 from src.kontantinsats.sections import (
     Context,
     render_baseline_kpis,
@@ -330,6 +331,7 @@ _ctx = Context(
     use_bostadsratt=use_bostadsratt,
 )
 
+render_ritning(_ctx, mun_year)
 render_snapshot(_ctx)
 render_villa_vs_bostadsratt(_ctx)
 render_baseline_kpis(_ctx)

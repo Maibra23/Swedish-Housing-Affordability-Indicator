@@ -20,9 +20,9 @@ CSS = """/* ---- Result interpretation panel ----
     align-items: flex-start;
     font-size: 13.5px;
     line-height: 1.6;
-    color: #1A1A2E;
+    color: #FFFFFF;
     padding: 8px 0;
-    border-bottom: 1px solid #EEF0F3;
+    border-bottom: 1px solid #6E8DAF;
 }
 .shai-interpret:last-child { border-bottom: none; }
 .shai-interpret:first-child { padding-top: 2px; }
@@ -34,9 +34,9 @@ CSS = """/* ---- Result interpretation panel ----
     flex-shrink: 0;
     margin-top: 7px;
 }
-.shai-interpret--critical .shai-interpret-dot { background: #B94A48; }
-.shai-interpret--warning  .shai-interpret-dot { background: #D4A03C; }
-.shai-interpret--good     .shai-interpret-dot { background: #2E7D5B; }
-.shai-interpret--note     .shai-interpret-dot { background: #9CA3AF; }
+.shai-interpret--critical .shai-interpret-dot { background: #F39A72; }
+.shai-interpret--warning  .shai-interpret-dot { background: #E8DDB5; }
+.shai-interpret--good     .shai-interpret-dot { background: #8EC5F0; }
+.shai-interpret--note     .shai-interpret-dot { background: #B4C7DA; }
 .shai-interpret--critical { font-weight: 500; }
 """

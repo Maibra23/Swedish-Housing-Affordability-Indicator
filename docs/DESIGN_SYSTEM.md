@@ -40,28 +40,28 @@ calls means two style blocks racing to define the same rule. Guarded by
 
 | Token | Value |
 |-------|-------|
-| `primary` | `#0B1F3F` |
-| `primary_light` | `#1B2A4A` |
-| `secondary` | `#4A6FA5` |
-| `accent` | `#C4A35A` |
-| `low_risk` | `#2E7D5B` |
-| `medium_risk` | `#D4A03C` |
-| `high_risk` | `#B94A48` |
-| `bg` | `#F7F8FA` |
-| `card_bg` | `#FFFFFF` |
-| `text_primary` | `#1A1A2E` |
-| `text_secondary` | `#6B7280` |
-| `text_tertiary` | `#9CA3AF` |
-| `border` | `#EEF0F3` |
-| `grid` | `#E5E7EB` |
-| `hover` | `#F9FAFB` |
+| `primary` | `#0E2742` |
+| `primary_light` | `#16385C` |
+| `secondary` | `#A9D3F5` |
+| `accent` | `#FFD84D` |
+| `low_risk` | `#8EC5F0` |
+| `medium_risk` | `#E8DDB5` |
+| `high_risk` | `#F39A72` |
+| `bg` | `#16385C` |
+| `card_bg` | `#1B4066` |
+| `text_primary` | `#FFFFFF` |
+| `text_secondary` | `#C9D8E8` |
+| `text_tertiary` | `#B4C7DA` |
+| `border` | `#6E8DAF` |
+| `grid` | `#35577C` |
+| `hover` | `#26507B` |
 
 `COLORS["accent"]` is also `primaryColor` in `.streamlit/config.toml`, which drives
 Streamlit's own widget accents: pills, sliders, focus rings. Keep the two in step.
 Before T3.12 `primaryColor` was the brand navy, which left a selected pill
 indistinguishable from an unselected one.
 
-**Diverging scale**, low risk to high: `#2E7D5B` `#5B9E78` `#A8C4A4` `#E5E7EB` `#E8BE7C` `#D4A03C` `#B94A48`
+**Diverging scale**, low risk to high: `#5FA8E0` `#8EC5F0` `#BFDDF2` `#F2EFE4` `#F7C9AE` `#F39A72` `#E06A3A`
 
 The choropleth does **not** apply this scale at fixed breakpoints. See section 4.
 
@@ -69,7 +69,7 @@ The choropleth does **not** apply this scale at fixed breakpoints. See section 4
 
 ## 3. Class inventory
 
-Every `.shai-*` class in the composed stylesheet. 97 in total.
+Every `.shai-*` class in the composed stylesheet. 100 in total.
 
 | Class | Purpose |
 |-------|---------|
@@ -145,6 +145,9 @@ Every `.shai-*` class in the composed stylesheet. 97 in total.
 | `.shai-risk-pill` | Risk class pill. |
 | `.shai-section` | Landing section block. |
 | `.shai-section-title` | Landing section heading. |
+| `.shai-ritning` | The dimension drawing (`src/ui/ritning.py`). |
+| `.shai-ritning-m` | Measurements on the drawing. |
+| `.shai-ritning-s` | Ruler figures on the drawing. |
 | `.shai-sidebar-brand` | Sidebar brand block. |
 | `.shai-sidebar-footer` | Sidebar footer. |
 | `.shai-sidebar-section-label` | Sidebar section label. |

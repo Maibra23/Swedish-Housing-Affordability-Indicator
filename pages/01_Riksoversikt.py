@@ -246,14 +246,14 @@ with col_hist:
             fig.add_vline(
                 x=median_z,
                 line_dash="dash",
-                line_color=COLORS["primary"],
+                line_color=COLORS["text_primary"],
                 line_width=1.5,
                 # Anchored inside the plot rather than "top": at "top" the
                 # annotation sat on the legend row and the two overlapped.
                 annotation_text=f"Median: {median_z:.2f}".replace(".", ","),
                 annotation_position=median_side,
                 annotation_yshift=-12,
-                annotation_font=dict(size=11, color=COLORS["primary"]),
+                annotation_font=dict(size=11, color=COLORS["text_primary"]),
             )
 
             layout = get_chart_layout(
