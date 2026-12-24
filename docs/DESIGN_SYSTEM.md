@@ -19,16 +19,18 @@ here is absent from the stylesheet, or a class in the stylesheet is absent here.
 |--------|-------|
 | `src/ui/tokens.py` | `COLORS`, `DIVERGING_SCALE` |
 | `src/ui/formatting.py` | Swedish number formatting: decimal comma, true minus, `%` and `×` with their spacing |
-| `src/ui/css_layout.py` | Font import, custom properties, Streamlit chrome, sidebar |
+| `src/ui/css_layout.py` | Custom properties, Streamlit chrome, sidebar |
+| `src/ui/css_ritning.py` | Blueprint grid, drawn frame, dimension drawing |
 | `src/ui/css_components.py` | Page header, KPI, card, pill, table, explanation, help, vintage |
 | `src/ui/css_landing.py` | Hero, stat strip, weight bars, steps, nav cards, credibility |
 | `src/ui/css_responsive.py` | Breakpoints and accessibility, plus the closing style tag |
 | `src/ui/css.py` | Composes the above **in cascade order** and injects once |
 
-**The order is load-bearing.** The webfont import must precede every rule or the
-browser drops it, and the responsive and accessibility overrides must come last or
+**The order is load-bearing.** `css_layout.py` carries the opening `<style>` tag
+so it stays first, and the responsive and accessibility overrides must come last or
 equal-specificity rules above them win. `GLOBAL_CSS` concatenates the sheets in that
-order. Do not sort them.
+order. Do not sort them. There is no `@import`: the fonts are declared in
+`.streamlit/config.toml` (see section 2a) rather than fetched at runtime.
 
 **One injection point.** Streamlit re-runs a page top to bottom, so two `inject_css()`
 calls means two style blocks racing to define the same rule. Guarded by
@@ -64,6 +66,25 @@ indistinguishable from an unselected one.
 **Diverging scale**, low risk to high: `#5FA8E0` `#8EC5F0` `#BFDDF2` `#F2EFE4` `#F7C9AE` `#F39A72` `#E06A3A`
 
 The choropleth does **not** apply this scale at fixed breakpoints. See section 4.
+
+### 2a. Type
+
+| Role | Family | Weights |
+|------|--------|---------|
+| Headings and text | Work Sans | 300, 400, 600, 700 |
+| Measurements, capital labels, table figures | DM Mono | 400, 500 |
+
+Both are SIL Open Font License 1.1, taken from the `@fontsource/work-sans` and
+`@fontsource/dm-mono` packages (5.3.1, latin subset) and committed to
+`static/fonts/` with the licence text as `static/fonts/OFL.txt`. They are served
+by `server.enableStaticServing` and declared as `[[theme.fontFaces]]` in
+`.streamlit/config.toml`, one block per file, alongside `font`, `headingFont` and
+`codeFont`. **No font is fetched from Google at runtime**, so the app renders the
+same offline and the first paint does not wait on a third party.
+
+Every family name is written quoted, in CSS and in `chart_theme.py` alike. An
+unquoted multi-word name is invalid CSS, and Plotly then measures text in one
+font and draws it in another: `tests/test_chart_text_fits.py` guards this.
 
 ---
 

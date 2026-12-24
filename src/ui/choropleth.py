@@ -292,7 +292,7 @@ def _map_html(
     # edge of its own. It was `#ffffff` in lower case, which is why the move to
     # the blueprint palette turned the text white and left the box white with it.
     tooltip_css = (
-        "font-family: 'Source Sans Pro', sans-serif;"
+        "font-family: 'Work Sans', sans-serif;"
         "font-size: 13px;"
         "line-height: 1.5;"
         f"background: {COLORS['card_bg']};"

@@ -24,7 +24,7 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     max-width: 720px;
 }
 .shai-hero .shai-hero-eyebrow {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
@@ -35,7 +35,7 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     margin-top: 20px;
 }
 .shai-headline {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-weight: 700;
     font-size: clamp(24px, 3vw, 36px);
     color: #FFFFFF;
@@ -43,7 +43,7 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     line-height: 1.15;
 }
 .shai-hero-lead {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 15px;
     color: rgba(255, 255, 255, 0.75);
     line-height: 1.6;
@@ -90,7 +90,7 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
 }
 .shai-stat-cell:last-child { border-right: none; }
 .shai-stat-label {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 10.5px;
     font-weight: 600;
     text-transform: uppercase;
@@ -99,14 +99,14 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     margin-bottom: 6px;
 }
 .shai-stat-value {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 24px;
     font-weight: 700;
     color: #FFFFFF;
     line-height: 1.1;
 }
 .shai-stat-unit {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 12px;
     color: #B4C7DA;
     margin-top: 4px;
@@ -117,7 +117,7 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     margin-bottom: 32px;
 }
 .shai-section-title {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: var(--shai-label-upper);
     font-weight: 600;
     text-transform: uppercase;
@@ -171,7 +171,7 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     transition: width 0.4s ease;
 }
 .shai-weight-pct {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 12px;
     color: #C9D8E8;
     min-width: 36px;
@@ -203,14 +203,14 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     box-shadow: 0 4px 12px rgba(0,0,0,0.06);
 }
 .shai-step-num {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px;
     color: #FFD84D;
     font-weight: 600;
     margin-bottom: 8px;
 }
 .shai-step-title {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 15px;
     font-weight: 700;
     color: #FFFFFF;
@@ -264,14 +264,14 @@ CSS = """/* ==== LANDING PAGE COMPONENTS ==== */
     border-radius: 6px;
 }
 .shai-nav-tag {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 9px;
     text-transform: uppercase;
     color: #B4C7DA;
     letter-spacing: 0.5px;
 }
 .shai-nav-title {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 15px;
     font-weight: 700;
     color: #FFFFFF;

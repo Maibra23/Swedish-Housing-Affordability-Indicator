@@ -465,7 +465,10 @@ SWEDISH_LABELS: dict[str, str] = {
     "ki.manadskostnad_per_regelverk": "Månadskostnad per regelverk",
     "ki.jamforelse": "JÄMFÖRELSE",
     "ki.manadskostnad_sek": "Månadskostnad (SEK)",
-    "ki.30_av_manadsink_v0_sek": "30 % av månadsink. · {v0} SEK",
+    # Two lines: Work Sans is wider than the font this label was written for,
+    # and on one line it ran past the chart edge at 320 px. Broken in two it
+    # also has room for the whole word instead of "månadsink.".
+    "ki.30_av_manadsink_v0_sek": "30 % av månadsinkomsten<br>{v0} SEK",
     "ki.lagre_manadskostnad_innebar_mindre_lopande": "Staplarna visar ränta plus amortering med samma pris, inkomst och ränta. Amorteringen minskar lånet, så en lägre stapel betyder ofta bara mindre amortering, inte en billigare bostad.",
     "ki.ar_att_spara_kontantinsats": "År att spara kontantinsats",
     "ki.5_ar_tillganglig": "5 år – Tillgänglig",

@@ -24,14 +24,14 @@ CSS = """/* ---- Page header (full row) ---- */
     flex-shrink: 0;
 }
 .shai-year-display {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 36px;
     font-weight: 300;
     color: #B4C7DA;
     line-height: 1;
 }
 .shai-year-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -41,7 +41,7 @@ CSS = """/* ---- Page header (full row) ---- */
 
 /* ---- Page title block ---- */
 .shai-eyebrow {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-weight: 600;
     font-size: var(--shai-label-upper);
     text-transform: uppercase;
@@ -50,7 +50,7 @@ CSS = """/* ---- Page header (full row) ---- */
     margin-bottom: 4px;
 }
 .shai-page-title {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-weight: 700;
     font-size: 28px;
     color: #FFFFFF;
@@ -58,7 +58,7 @@ CSS = """/* ---- Page header (full row) ---- */
     line-height: 1.2;
 }
 .shai-page-subtitle {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-weight: 400;
     font-size: 14px;
     color: #C9D8E8;
@@ -86,7 +86,7 @@ CSS = """/* ---- Page header (full row) ---- */
 .shai-kpi-card.variant-success::before { background: #8EC5F0; }
 
 .shai-kpi-label {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-weight: 600;
     font-size: 10.5px;
     text-transform: uppercase;
@@ -95,7 +95,7 @@ CSS = """/* ---- Page header (full row) ---- */
     margin-bottom: 8px;
 }
 .shai-kpi-value {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-weight: 700;
     /* Fluid rather than a fixed 32px: four KPI cards in a row at tablet width
        left too little room for the value, so the unit broke mid-word and
@@ -112,7 +112,7 @@ CSS = """/* ---- Page header (full row) ---- */
     margin-left: 4px;
 }
 .shai-kpi-delta {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 12px;
     margin-top: 6px;
     font-variant-numeric: tabular-nums;
@@ -170,20 +170,20 @@ CSS = """/* ---- Page header (full row) ---- */
     margin-bottom: 16px;
 }
 .shai-card-title {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-weight: 700;
     font-size: 15px;
     color: #FFFFFF;
 }
 .shai-card-subtitle {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-weight: 400;
     font-size: 12px;
     color: #C9D8E8;
     margin-top: 2px;
 }
 .shai-card-tag {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 9.5px;
     text-transform: uppercase;
     color: #B4C7DA;
@@ -200,7 +200,7 @@ CSS = """/* ---- Page header (full row) ---- */
 /* ---- Risk pill ---- */
 .shai-risk-pill {
     display: inline-block;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-weight: 600;
     font-size: 10.5px;
     text-transform: uppercase;
@@ -228,7 +228,7 @@ CSS = """/* ---- Page header (full row) ---- */
 .shai-table {
     width: 100%;
     border-collapse: collapse;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 13px;
 }
 .shai-table thead th {
@@ -251,7 +251,7 @@ CSS = """/* ---- Page header (full row) ---- */
 }
 .shai-table tbody td.shai-num {
     text-align: right;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 12px;
     font-variant-numeric: tabular-nums;
 }
@@ -280,7 +280,7 @@ CSS = """/* ---- Page header (full row) ---- */
     margin-top: 32px;
 }
 .shai-footer-note code {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px;
     background: #1B4066;
     border: 1px solid #6E8DAF;

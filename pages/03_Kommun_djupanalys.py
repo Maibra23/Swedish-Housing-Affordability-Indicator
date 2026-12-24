@@ -207,7 +207,7 @@ def _build_projection_chart(
     # Vertical, and deliberately not the project's horizontal default.
     #
     # Plotly sizes each horizontal legend item as `swatch + measured text`, but it
-    # measures while the fallback font is still active; Source Sans Pro then swaps
+    # measures while the fallback font is still active; Work Sans then swaps
     # in about 18 % wider and nothing recomputes. Every item therefore overruns its
     # allocation by ~18 % of its own label width, and the next item's colour swatch
     # is painted over the tail of the previous label. With five entries it ate the
@@ -236,7 +236,7 @@ _rates = (
     projection.drop_duplicates("scenario").set_index("scenario")["mortgage_rate"].to_dict()
 )
 # Plotly clips the legend to a width it derives from its own text measurement,
-# and that measurement is taken before the `Source Sans 3` webfont loads. The
+# and that measurement is taken before the `Work Sans` webfont loads. The
 # real glyphs then render about 18 % wider than the box allowed, so the longest
 # entry loses its tail: "Dagens nivå, 0,77 pp" once rendered as "Dagens nivå, 0,77".
 # No legend option fixes it (`itemwidth` governs only the swatch, `entrywidth`

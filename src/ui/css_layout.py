@@ -1,7 +1,10 @@
-"""Shell CSS: the font import, custom properties, Streamlit chrome and the sidebar.
+"""Shell CSS: custom properties, Streamlit chrome and the sidebar.
 
-    Carries the opening `<style>` tag and the Google Fonts `@import`, which must
-    come first in the composed sheet — an `@import` after any rule is ignored.
+    Carries the opening `<style>` tag, so it stays first in the composed sheet.
+    There is no `@import` any more: Work Sans and DM Mono are declared as
+    `[[theme.fontFaces]]` in `.streamlit/config.toml` and served from
+    `static/fonts`, so the app asks Google for nothing at runtime and renders
+    the same offline.
 
 Split out of the 902-line `css.py` by T3.3 (Finding K). The slices are contiguous
 and **order-preserving**: CSS resolves equal-specificity conflicts by source
@@ -13,7 +16,6 @@ from __future__ import annotations
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@300;400;600;700&display=swap');
 
 /* ---- CSS custom properties ---- */
 :root {
@@ -27,7 +29,7 @@ CSS = """
 
 /* ---- Root overrides ---- */
 html, body, [class*="css"] {
-    font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     color: #FFFFFF;
 }
 .main .block-container {
@@ -151,7 +153,7 @@ section[data-testid="stSidebar"] .stRadio label {
     margin-bottom: 16px;
 }
 .shai-brand-mark {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 1.5px;
@@ -171,7 +173,7 @@ section[data-testid="stSidebar"] .stRadio label {
     border-radius: 1px;
 }
 .shai-brand-title {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 17px;
     font-weight: 700;
     color: #FFFFFF;
@@ -179,12 +181,12 @@ section[data-testid="stSidebar"] .stRadio label {
     line-height: 1.3;
 }
 .shai-brand-sub {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 12px;
     color: #B4C7DA;
 }
 .shai-sidebar-section-label {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 1.5px;
@@ -217,7 +219,7 @@ section[data-testid="stSidebarContent"] a[href][aria-current="page"] {
 
 /* ---- Control label (sidebar) ---- */
 .shai-control-label {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: var(--shai-label-track);
@@ -254,7 +256,7 @@ section[data-testid="stSidebar"] .shai-risk-legend-row span:not(.shai-risk-legen
    forces those white with !important. */
 section[data-testid="stSidebar"] [data-testid="stButtonGroup"] button,
 section[data-testid="stSidebar"] [data-testid="stButtonGroup"] button :is(span, p) {
-    font-family: 'IBM Plex Mono', monospace !important;
+    font-family: 'DM Mono', monospace !important;
     font-size: 11px !important;
     color: rgba(255,255,255,0.85) !important;
 }

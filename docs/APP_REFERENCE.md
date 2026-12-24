@@ -2590,7 +2590,7 @@ def _municipality_label_div(name: str) -> str:
     safe = html.escape(name or "", quote=True)
     return (
         '<div style="font-size:7.5px;line-height:1.05;color:#1A1A2E;'
-        "text-align:center;font-family:'Source Sans Pro',sans-serif;"
+        "text-align:center;font-family:'Work Sans',sans-serif;"
         "font-weight:600;white-space:nowrap;max-width:96px;"
         "overflow:hidden;text-overflow:ellipsis;"
         "text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,"
@@ -2707,7 +2707,7 @@ def render_choropleth(
         }
 
     tooltip_css = (
-        "font-family: 'Source Sans Pro', sans-serif;"
+        "font-family: 'Work Sans', sans-serif;"
         "font-size: 13px;"
         "line-height: 1.5;"
         "background: #ffffff;"

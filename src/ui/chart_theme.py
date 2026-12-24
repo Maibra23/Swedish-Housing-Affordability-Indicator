@@ -8,21 +8,20 @@ from __future__ import annotations
 
 from src.ui.css import COLORS
 
-#: Font stacks for chart text, quoted. CSS reads an unquoted family name that
-#: ends in a number, such as Source Sans 3, as invalid and drops the whole
-#: declaration. Plotly measured label widths in one font and drew them in
-#: another, about 18 % wider, so axis labels, legend entries and annotations ran
-#: past the space reserved for them and were cut at the chart edge, worst on a
-#: phone. Quoted, measurement and drawing use the same font.
-CHART_FONT = "'Source Sans 3', 'Source Sans Pro', sans-serif"
-MONO_FONT = "'IBM Plex Mono', monospace"
+#: Font stacks for chart text, quoted. A multi-word family name must be quoted
+#: or CSS drops the declaration, and Plotly then measures label widths in one
+#: font and draws them in another, about 18 % wider: axis labels, legend entries
+#: and annotations ran past the space reserved for them and were cut at the
+#: chart edge, worst on a phone. Quoted, measurement and drawing agree.
+CHART_FONT = "'Work Sans', sans-serif"
+MONO_FONT = "'DM Mono', monospace"
 
 # Chart color palette — 8 distinct colors for multi-series charts
 CHART_PALETTE = [
     "#A9D3F5",  # blue (secondary)
-    "#8EC5F0",  # green (low risk)
+    "#8EC5F0",  # light blue (low risk)
     "#FFD84D",  # gold (accent)
-    "#F39A72",  # red (high risk)
+    "#F39A72",  # orange (high risk)
     "#7B68A8",  # purple
     "#D4785A",  # coral
     "#3D8B6E",  # teal
