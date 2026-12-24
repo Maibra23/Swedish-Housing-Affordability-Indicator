@@ -19,8 +19,13 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          # Matches .python-version, which is what a contributor's pyenv reads.
-          python-version-file: .python-version
+          # The 3.11 series, not the exact patch in .python-version. That file
+          # pins 3.11.9 for a contributor's pyenv, which builds what it is told;
+          # the runner image carries only the patch releases GitHub publishes,
+          # and 3.11.9 is no longer one of them on Ubuntu 26.04. pyproject asks
+          # for >=3.11 and says so explicitly as a floor rather than a
+          # preference, so any 3.11.x is the version this project means.
+          python-version: "3.11"
           cache: pip
 
       - name: Install runtime and test dependencies
