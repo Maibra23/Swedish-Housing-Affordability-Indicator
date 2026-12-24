@@ -7,6 +7,15 @@ here, in this year, compared with everywhere else in Sweden?**
 
 Version 1.3.0. Python 3.11. Index period 2014 to 2024.
 
+![Riksöversikt, the national map and the distribution of SHAI scores](docs/img/riksoversikt.png)
+
+Every page is a blueprint: white line work on blueprint blue, inside a drawn frame.
+On **Kontantinsats** the house is drawn to scale. Its width is the price and the
+orange strip is the down payment, both on a ruler fixed to the highest house price
+that year, so two kommuner can be compared by eye.
+
+![Kontantinsats, with the house drawn to the price and the down payment marked](docs/img/kontantinsats.png)
+
 The answer is a share of income. In 2024 a two-earner household on Lidingö's median
 income would pay 60,5 % of it a year to carry an 85 % loan on the mean house there; in
 Åsele, 3,7 %.
