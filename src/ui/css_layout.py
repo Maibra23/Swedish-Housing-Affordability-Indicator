@@ -146,6 +146,20 @@ section[data-testid="stSidebar"] .stRadio label {
     color: #B4C7DA !important;
 }
 
+/* Navigation labels. Streamlit clips a page link with an ellipsis rather than
+   wrapping it, and the sidebar is a fixed 260px, so the longest label has a
+   fixed budget: at 16px Work Sans "Metodologi och källor" needed 169px of a
+   160px box and arrived as "Metodologi och källc". 14.5px fits every label
+   with room to spare, and the browser test now measures them, so the next long
+   page name fails there rather than in the sidebar.
+   The label is a paragraph inside a markdown container inside the link's span,
+   and that container sets its own size, so a rule on the span alone is
+   overridden by the time it reaches the text. */
+section[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] span,
+section[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] p {
+    font-size: 14.5px !important;
+}
+
 /* ---- Sidebar brand (KRI-style) ---- */
 .shai-sidebar-brand {
     border-bottom: 1px solid rgba(255,255,255,0.1);
