@@ -8,25 +8,37 @@ from __future__ import annotations
 
 from src.ui.css import COLORS
 
-#: Font stacks for chart text, quoted. CSS reads an unquoted family name that
-#: ends in a number, such as Source Sans 3, as invalid and drops the whole
-#: declaration. Plotly measured label widths in one font and drew them in
-#: another, about 18 % wider, so axis labels, legend entries and annotations ran
-#: past the space reserved for them and were cut at the chart edge, worst on a
-#: phone. Quoted, measurement and drawing use the same font.
-CHART_FONT = "'Source Sans 3', 'Source Sans Pro', sans-serif"
-MONO_FONT = "'IBM Plex Mono', monospace"
+#: Font stacks for chart text, quoted. A multi-word family name must be quoted
+#: or CSS drops the declaration, and Plotly then measures label widths in one
+#: font and draws them in another, about 18 % wider: axis labels, legend entries
+#: and annotations ran past the space reserved for them and were cut at the
+#: chart edge, worst on a phone. Quoted, measurement and drawing agree.
+CHART_FONT = "'Work Sans', sans-serif"
+MONO_FONT = "'DM Mono', monospace"
 
-# Chart color palette — 8 distinct colors for multi-series charts
+#: Series colours, for charts where a colour is an identity and not a value.
+#:
+#: The first four are tokens. The last four were a purple, a coral, a teal and a
+#: second blue left from the light palette: the teal was a green, which the
+#: release rules out, and none of them had been checked against the panel they
+#: are now drawn on. They are regenerated at chosen hues, each lightened until
+#: it clears 3:1 against `card_bg`, which is where a 2px stroke stays visible.
+#:
+#: Lightness is staggered as deliberately as hue. Four colours that differ only
+#: in hue are one grey to a reader who cannot separate them, and the pairs this
+#: app actually draws together (0 with 4 on Sida 02, and 6, 0 and 5 side by side
+#: on Sida 03) are the pairs that had to be furthest apart. Nothing falls in the
+#: green band; `tests/test_design_tokens.py` holds the classes and the scale to
+#: that, and `test_chart_theme_guard.py` holds every entry here to 3:1.
 CHART_PALETTE = [
-    "#4A6FA5",  # blue (secondary)
-    "#2E7D5B",  # green (low risk)
-    "#C4A35A",  # gold (accent)
-    "#B94A48",  # red (high risk)
-    "#7B68A8",  # purple
-    "#D4785A",  # coral
-    "#3D8B6E",  # teal
-    "#5A7FBD",  # light blue
+    "#A9D3F5",  # pale blue, secondary (207 deg, 6.76:1 on the panel)
+    "#8EC5F0",  # blue, low risk (206 deg, 5.78:1)
+    "#FFD84D",  # gold, accent (47 deg, 7.70:1)
+    "#F39A72",  # orange, high risk (19 deg, 4.91:1)
+    "#BC98E5",  # violet (268 deg, 4.44:1)
+    "#DEB274",  # amber (35 deg, 5.44:1)
+    "#DE73AC",  # pink (328 deg, 3.63:1)
+    "#8FCEDE",  # cyan (192 deg, 6.11:1)
 ]
 
 

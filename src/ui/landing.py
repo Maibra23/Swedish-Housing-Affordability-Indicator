@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from src.ui.chart_theme import CHART_PALETTE
 from src.ui.components import _compact, _panel_facts
 from src.ui.labels import L
 from src.ui.tokens import COLORS
@@ -100,8 +101,8 @@ def render_index_visual_block() -> None:
     weights = [
         ("Pris i förhållande till inkomst", 35, COLORS["secondary"]),
         ("Bolåneränta", 25, COLORS["accent"]),
-        ("Arbetslöshet", 20, "#7B68A8"),
-        ("Inflation (KPIF)", 20, "#D4785A"),
+        ("Arbetslöshet", 20, CHART_PALETTE[4]),
+        ("Inflation (KPIF)", 20, CHART_PALETTE[5]),
     ]
 
     bars_html = ""
@@ -121,53 +122,53 @@ def render_index_visual_block() -> None:
         <svg viewBox="0 0 580 130" class="shai-flow-svg" aria-hidden="true">
             <defs>
                 <marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#C4A35A"/>
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#FFD84D"/>
                 </marker>
                 <marker id="arr-g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#2E7D5B"/>
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#8EC5F0"/>
                 </marker>
                 <marker id="arr-y" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#D4A03C"/>
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#E8DDB5"/>
                 </marker>
                 <marker id="arr-r" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#B94A48"/>
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#F39A72"/>
                 </marker>
             </defs>
 
             <!-- Input indicators -->
-            <rect x="0" y="8" width="110" height="26" rx="4" fill="rgba(74,111,165,0.1)" stroke="#4A6FA5" stroke-width="1"/>
-            <text x="55" y="25" text-anchor="middle" fill="#4A6FA5" font-size="10" font-family="'Source Sans 3', sans-serif" font-weight="600">Inkomst</text>
+            <rect x="0" y="8" width="110" height="26" rx="4" fill="rgba(169,211,245,0.1)" stroke="#A9D3F5" stroke-width="1"/>
+            <text x="55" y="25" text-anchor="middle" fill="#A9D3F5" font-size="10" font-family="'Work Sans', sans-serif" font-weight="600">Inkomst</text>
 
-            <rect x="0" y="42" width="110" height="26" rx="4" fill="rgba(61,139,110,0.1)" stroke="#3D8B6E" stroke-width="1"/>
-            <text x="55" y="59" text-anchor="middle" fill="#3D8B6E" font-size="10" font-family="'Source Sans 3', sans-serif" font-weight="600">Bostadspris</text>
+            <rect x="0" y="42" width="110" height="26" rx="4" fill="rgba(222,115,172,0.1)" stroke="#DE73AC" stroke-width="1"/>
+            <text x="55" y="59" text-anchor="middle" fill="#DE73AC" font-size="10" font-family="'Work Sans', sans-serif" font-weight="600">Bostadspris</text>
 
-            <rect x="0" y="76" width="110" height="26" rx="4" fill="rgba(196,163,90,0.1)" stroke="#C4A35A" stroke-width="1"/>
-            <text x="55" y="93" text-anchor="middle" fill="#C4A35A" font-size="10" font-family="'Source Sans 3', sans-serif" font-weight="600">Ränta och amortering</text>
+            <rect x="0" y="76" width="110" height="26" rx="4" fill="rgba(196,163,90,0.1)" stroke="#FFD84D" stroke-width="1"/>
+            <text x="55" y="93" text-anchor="middle" fill="#FFD84D" font-size="10" font-family="'Work Sans', sans-serif" font-weight="600">Ränta och amortering</text>
 
             <!-- Arrows to center -->
-            <line x1="115" y1="21" x2="210" y2="55" stroke="#C4A35A" stroke-width="1.5" marker-end="url(#arr)"/>
-            <line x1="115" y1="55" x2="210" y2="55" stroke="#C4A35A" stroke-width="1.5" marker-end="url(#arr)"/>
-            <line x1="115" y1="89" x2="210" y2="55" stroke="#C4A35A" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="115" y1="21" x2="210" y2="55" stroke="#FFD84D" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="115" y1="55" x2="210" y2="55" stroke="#FFD84D" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="115" y1="89" x2="210" y2="55" stroke="#FFD84D" stroke-width="1.5" marker-end="url(#arr)"/>
 
             <!-- SHAI box -->
-            <rect x="215" y="32" width="130" height="46" rx="5" fill="#0B1F3F" stroke="#C4A35A" stroke-width="1.5"/>
-            <text x="280" y="52" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="'Source Sans 3', sans-serif">SHAI Index</text>
-            <text x="280" y="68" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="9" font-family="'IBM Plex Mono', monospace">Version A, B och C</text>
+            <rect x="215" y="32" width="130" height="46" rx="5" fill="#0E2742" stroke="#FFD84D" stroke-width="1.5"/>
+            <text x="280" y="52" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="'Work Sans', sans-serif">SHAI Index</text>
+            <text x="280" y="68" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="9" font-family="'DM Mono', monospace">Version A, B och C</text>
 
             <!-- Arrows to outputs -->
-            <line x1="350" y1="42" x2="420" y2="21" stroke="#2E7D5B" stroke-width="1.5" marker-end="url(#arr-g)"/>
-            <line x1="350" y1="55" x2="420" y2="55" stroke="#D4A03C" stroke-width="1.5" marker-end="url(#arr-y)"/>
-            <line x1="350" y1="68" x2="420" y2="89" stroke="#B94A48" stroke-width="1.5" marker-end="url(#arr-r)"/>
+            <line x1="350" y1="42" x2="420" y2="21" stroke="#8EC5F0" stroke-width="1.5" marker-end="url(#arr-g)"/>
+            <line x1="350" y1="55" x2="420" y2="55" stroke="#E8DDB5" stroke-width="1.5" marker-end="url(#arr-y)"/>
+            <line x1="350" y1="68" x2="420" y2="89" stroke="#F39A72" stroke-width="1.5" marker-end="url(#arr-r)"/>
 
             <!-- Risk class outputs -->
-            <rect x="425" y="8" width="110" height="26" rx="4" fill="rgba(46,125,91,0.12)" stroke="#2E7D5B" stroke-width="1"/>
-            <text x="480" y="25" text-anchor="middle" fill="#2E7D5B" font-size="10" font-weight="600" font-family="'Source Sans 3', sans-serif">Låg risk</text>
+            <rect x="425" y="8" width="110" height="26" rx="4" fill="rgba(46,125,91,0.12)" stroke="#8EC5F0" stroke-width="1"/>
+            <text x="480" y="25" text-anchor="middle" fill="#8EC5F0" font-size="10" font-weight="600" font-family="'Work Sans', sans-serif">Låg risk</text>
 
-            <rect x="425" y="42" width="110" height="26" rx="4" fill="rgba(212,160,60,0.12)" stroke="#D4A03C" stroke-width="1"/>
-            <text x="480" y="59" text-anchor="middle" fill="#D4A03C" font-size="10" font-weight="600" font-family="'Source Sans 3', sans-serif">Medelrisk</text>
+            <rect x="425" y="42" width="110" height="26" rx="4" fill="rgba(212,160,60,0.12)" stroke="#E8DDB5" stroke-width="1"/>
+            <text x="480" y="59" text-anchor="middle" fill="#E8DDB5" font-size="10" font-weight="600" font-family="'Work Sans', sans-serif">Medelrisk</text>
 
-            <rect x="425" y="76" width="110" height="26" rx="4" fill="rgba(185,74,72,0.12)" stroke="#B94A48" stroke-width="1"/>
-            <text x="480" y="93" text-anchor="middle" fill="#B94A48" font-size="10" font-weight="600" font-family="'Source Sans 3', sans-serif">Hög risk</text>
+            <rect x="425" y="76" width="110" height="26" rx="4" fill="rgba(185,74,72,0.12)" stroke="#F39A72" stroke-width="1"/>
+            <text x="480" y="93" text-anchor="middle" fill="#F39A72" font-size="10" font-weight="600" font-family="'Work Sans', sans-serif">Hög risk</text>
         </svg>
     </div>
     """
@@ -227,7 +228,7 @@ def render_landing_steps(
             connector = """
             <div class="shai-step-connector">
                 <svg class="shai-step-arrow-svg" viewBox="0 0 40 24" aria-hidden="true">
-                    <path d="M0 12h30l-6-6M30 12l-6 6" fill="none" stroke="#C4A35A" stroke-width="2"/>
+                    <path d="M0 12h30l-6-6M30 12l-6 6" fill="none" stroke="#FFD84D" stroke-width="2"/>
                 </svg>
             </div>
             """

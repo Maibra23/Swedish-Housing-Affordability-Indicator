@@ -25,7 +25,7 @@ CSS = """/* ==== RESPONSIVE ==== */
     .shai-stat-strip { grid-template-columns: 1fr; }
     .shai-stat-cell {
         border-right: none;
-        border-bottom: 1px solid #EEF0F3;
+        border-bottom: 1px solid #6E8DAF;
     }
     .shai-stat-cell:last-child { border-bottom: none; }
     .shai-hero { padding-left: 1rem; padding-right: 1rem; }

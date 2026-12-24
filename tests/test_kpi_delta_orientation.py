@@ -30,6 +30,7 @@ from pathlib import Path
 import pytest
 
 from src.ui.components import delta_meta, kpi_card
+from src.ui.css import GLOBAL_CSS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -95,8 +96,15 @@ def test_the_stylesheet_colours_sentiment_and_not_direction() -> None:
 
     If a `dir-*` rule ever sets a colour again, the split is cosmetic and the
     defect is back.
+
+    Read from the composed stylesheet rather than from one file. This used to
+    open `css_components.py` by path, and when the KPI rules moved to
+    `css_kpi.py` it went on passing against a file that no longer contained
+    them: the `dir-*` half silently checked nothing, and the `mood-*` half
+    failed only because it asserted presence. `GLOBAL_CSS` is what the browser
+    receives, so no later split can hollow this out again.
     """
-    css = (ROOT / "src" / "ui" / "css_components.py").read_text(encoding="utf-8")
+    css = GLOBAL_CSS
     for direction in ("up", "down", "flat"):
         assert not re.search(rf"\.shai-dir-{direction}\s*\{{[^}}]*color", css), (
             f".shai-dir-{direction} sets a colour; direction is arithmetic and must "

@@ -93,11 +93,17 @@ def render_table(
             f"</div>{tag_html}</div>"
         )
 
+    # The scroll wrapper is not decoration. Amounts are written with
+    # non-breaking spaces, so a column of them cannot be narrowed, and a table
+    # whose columns will not shrink is simply cut off by the card. Sida 05 lost
+    # its whole Scenario column that way. Scrolling keeps every figure
+    # reachable at any width.
     return (
         '<div class="shai-card">'
         f"{header_html}"
+        '<div class="shai-table-scroll">'
         f'<table class="shai-table"><thead><tr>{head}</tr></thead>'
-        f"<tbody>{body}</tbody></table></div>"
+        f"<tbody>{body}</tbody></table></div></div>"
     )
 
 

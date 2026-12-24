@@ -4,13 +4,56 @@ gatherUsageStats = false
 [client]
 showSidebarNavigation = false
 
+[server]
+# Serves ./static at app/static. Used for the two webfonts and nothing else:
+# Streamlit returns .css from here as text/plain beside nosniff, so the
+# stylesheet still has to be inlined (see src/ui/css.py). woff2 is served with
+# a type a browser accepts.
+enableStaticServing = true
+
 [theme]
-base = "light"
+base = "dark"
 # primaryColor drives Streamlit's own widget accents (pills, sliders, focus
 # rings). It should match the accent token, not the brand navy: navy on navy
 # leaves a selected pill indistinguishable from an unselected one. See T3.12.
-primaryColor = "#C4A35A"
-backgroundColor = "#F7F8FA"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1A1A2E"
-font = "Source Sans 3, sans-serif"
+primaryColor = "#FFD84D"
+backgroundColor = "#16385C"
+secondaryBackgroundColor = "#1B4066"
+textColor = "#FFFFFF"
+# Work Sans for text and headings, DM Mono for measurements and figures, both
+# served from static/fonts rather than fetched from Google at runtime. Multi-word
+# family names stay quoted: CSS treats an unquoted name as invalid and the
+# browser then measures in one font and draws in another.
+font = "'Work Sans', sans-serif"
+headingFont = "'Work Sans', sans-serif"
+codeFont = "'DM Mono', monospace"
+
+[[theme.fontFaces]]
+family = "Work Sans"
+url = "app/static/fonts/work-sans-latin-300-normal.woff2"
+weight = 300
+
+[[theme.fontFaces]]
+family = "Work Sans"
+url = "app/static/fonts/work-sans-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Work Sans"
+url = "app/static/fonts/work-sans-latin-600-normal.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Work Sans"
+url = "app/static/fonts/work-sans-latin-700-normal.woff2"
+weight = 700
+
+[[theme.fontFaces]]
+family = "DM Mono"
+url = "app/static/fonts/dm-mono-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "DM Mono"
+url = "app/static/fonts/dm-mono-latin-500-normal.woff2"
+weight = 500

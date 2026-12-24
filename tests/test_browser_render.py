@@ -173,3 +173,32 @@ def test_phone_can_open_the_sidebar(browser, base_url: str) -> None:
         assert page.is_visible("text=Kontantinsatsanalys")
     finally:
         page.close()
+
+
+#: Every navigation label, with how much room its box gives it.
+NAV_WIDTHS_JS = """
+() => [...document.querySelectorAll(
+    '[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] span'
+)].map(el => ({text: el.innerText.trim(), needs: el.scrollWidth, has: el.clientWidth}))
+"""
+
+
+def test_no_navigation_label_is_clipped(browser, base_url: str) -> None:
+    """The sidebar is a fixed width, so every page name has a fixed budget.
+
+    `test_desktop_page_renders_clean` measures clipping inside `stMain` only,
+    which left the navigation unguarded: moving to Work Sans, a wider face than
+    the one the labels were written against, pushed "Metodologi och källor" to
+    169px of a 160px box and it rendered as "Metodologi och källc". Streamlit
+    clips a page link with an ellipsis rather than wrapping it, so nothing
+    overflowed and nothing failed. This measures the labels themselves.
+    """
+    page = _open(browser, base_url, PAGES["start"], DESKTOP)
+    try:
+        labels = page.evaluate(NAV_WIDTHS_JS)
+        assert labels, "no navigation labels found, so nothing was checked"
+        clipped = [f"{row['text']!r} needs {row['needs']}px, has {row['has']}px"
+                   for row in labels if row["needs"] > row["has"]]
+        assert not clipped, f"navigation labels cut off: {clipped}"
+    finally:
+        page.close()

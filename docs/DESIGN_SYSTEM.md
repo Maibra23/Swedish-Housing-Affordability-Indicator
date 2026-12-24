@@ -19,16 +19,19 @@ here is absent from the stylesheet, or a class in the stylesheet is absent here.
 |--------|-------|
 | `src/ui/tokens.py` | `COLORS`, `DIVERGING_SCALE` |
 | `src/ui/formatting.py` | Swedish number formatting: decimal comma, true minus, `%` and `×` with their spacing |
-| `src/ui/css_layout.py` | Font import, custom properties, Streamlit chrome, sidebar |
-| `src/ui/css_components.py` | Page header, KPI, card, pill, table, explanation, help, vintage |
+| `src/ui/css_layout.py` | Custom properties, Streamlit chrome, sidebar |
+| `src/ui/css_ritning.py` | Blueprint grid, drawn frame, dimension drawing |
+| `src/ui/css_components.py` | Page header, card, pill, table, explanation, help, vintage |
+| `src/ui/css_kpi.py` | KPI card, its compact variant, and the Streamlit metric widget |
 | `src/ui/css_landing.py` | Hero, stat strip, weight bars, steps, nav cards, credibility |
 | `src/ui/css_responsive.py` | Breakpoints and accessibility, plus the closing style tag |
 | `src/ui/css.py` | Composes the above **in cascade order** and injects once |
 
-**The order is load-bearing.** The webfont import must precede every rule or the
-browser drops it, and the responsive and accessibility overrides must come last or
+**The order is load-bearing.** `css_layout.py` carries the opening `<style>` tag
+so it stays first, and the responsive and accessibility overrides must come last or
 equal-specificity rules above them win. `GLOBAL_CSS` concatenates the sheets in that
-order. Do not sort them.
+order. Do not sort them. There is no `@import`: the fonts are declared in
+`.streamlit/config.toml` (see section 2a) rather than fetched at runtime.
 
 **One injection point.** Streamlit re-runs a page top to bottom, so two `inject_css()`
 calls means two style blocks racing to define the same rule. Guarded by
@@ -40,36 +43,55 @@ calls means two style blocks racing to define the same rule. Guarded by
 
 | Token | Value |
 |-------|-------|
-| `primary` | `#0B1F3F` |
-| `primary_light` | `#1B2A4A` |
-| `secondary` | `#4A6FA5` |
-| `accent` | `#C4A35A` |
-| `low_risk` | `#2E7D5B` |
-| `medium_risk` | `#D4A03C` |
-| `high_risk` | `#B94A48` |
-| `bg` | `#F7F8FA` |
-| `card_bg` | `#FFFFFF` |
-| `text_primary` | `#1A1A2E` |
-| `text_secondary` | `#6B7280` |
-| `text_tertiary` | `#9CA3AF` |
-| `border` | `#EEF0F3` |
-| `grid` | `#E5E7EB` |
-| `hover` | `#F9FAFB` |
+| `primary` | `#0E2742` |
+| `primary_light` | `#16385C` |
+| `secondary` | `#A9D3F5` |
+| `accent` | `#FFD84D` |
+| `low_risk` | `#8EC5F0` |
+| `medium_risk` | `#E8DDB5` |
+| `high_risk` | `#F39A72` |
+| `bg` | `#16385C` |
+| `card_bg` | `#1B4066` |
+| `text_primary` | `#FFFFFF` |
+| `text_secondary` | `#C9D8E8` |
+| `text_tertiary` | `#B4C7DA` |
+| `border` | `#6E8DAF` |
+| `grid` | `#35577C` |
+| `hover` | `#26507B` |
 
 `COLORS["accent"]` is also `primaryColor` in `.streamlit/config.toml`, which drives
 Streamlit's own widget accents: pills, sliders, focus rings. Keep the two in step.
 Before T3.12 `primaryColor` was the brand navy, which left a selected pill
 indistinguishable from an unselected one.
 
-**Diverging scale**, low risk to high: `#2E7D5B` `#5B9E78` `#A8C4A4` `#E5E7EB` `#E8BE7C` `#D4A03C` `#B94A48`
+**Diverging scale**, low risk to high: `#5FA8E0` `#8EC5F0` `#BFDDF2` `#F2EFE4` `#F7C9AE` `#F39A72` `#E06A3A`
 
 The choropleth does **not** apply this scale at fixed breakpoints. See section 4.
+
+### 2a. Type
+
+| Role | Family | Weights |
+|------|--------|---------|
+| Headings and text | Work Sans | 300, 400, 600, 700 |
+| Measurements, capital labels, table figures | DM Mono | 400, 500 |
+
+Both are SIL Open Font License 1.1, taken from the `@fontsource/work-sans` and
+`@fontsource/dm-mono` packages (5.3.1, latin subset) and committed to
+`static/fonts/` with the licence text as `static/fonts/OFL.txt`. They are served
+by `server.enableStaticServing` and declared as `[[theme.fontFaces]]` in
+`.streamlit/config.toml`, one block per file, alongside `font`, `headingFont` and
+`codeFont`. **No font is fetched from Google at runtime**, so the app renders the
+same offline and the first paint does not wait on a third party.
+
+Every family name is written quoted, in CSS and in `chart_theme.py` alike. An
+unquoted multi-word name is invalid CSS, and Plotly then measures text in one
+font and draws it in another: `tests/test_chart_text_fits.py` guards this.
 
 ---
 
 ## 3. Class inventory
 
-Every `.shai-*` class in the composed stylesheet. 97 in total.
+Every `.shai-*` class in the composed stylesheet. 102 in total.
 
 | Class | Purpose |
 |-------|---------|
@@ -123,6 +145,7 @@ Every `.shai-*` class in the composed stylesheet. 97 in total.
 | `.shai-interpret-dot` | Severity marker on an interpretation line. |
 | `.shai-kommun-name` | Municipality name cell. |
 | `.shai-kpi-card` | KPI tile. |
+| `.shai-kpi-card--compact` | KPI card at five across: smaller type, tighter padding, numbers kept on one line. |
 | `.shai-kpi-card--tipped` | KPI tile carrying a tooltip. |
 | `.shai-kpi-delta` | KPI change indicator. |
 | `.shai-kpi-label` | KPI caption. |
@@ -145,6 +168,9 @@ Every `.shai-*` class in the composed stylesheet. 97 in total.
 | `.shai-risk-pill` | Risk class pill. |
 | `.shai-section` | Landing section block. |
 | `.shai-section-title` | Landing section heading. |
+| `.shai-ritning` | The dimension drawing (`src/ui/ritning.py`). |
+| `.shai-ritning-m` | Measurements on the drawing. |
+| `.shai-ritning-s` | Ruler figures on the drawing. |
 | `.shai-sidebar-brand` | Sidebar brand block. |
 | `.shai-sidebar-footer` | Sidebar footer. |
 | `.shai-sidebar-section-label` | Sidebar section label. |
@@ -160,6 +186,7 @@ Every `.shai-*` class in the composed stylesheet. 97 in total.
 | `.shai-step-text` | Step description. |
 | `.shai-step-title` | Step title. |
 | `.shai-steps` | Pipeline step row. |
+| `.shai-table-scroll` | Scroll box around a table whose columns cannot shrink. |
 | `.shai-table` | The one table style. Produced only by `data_table.py` (T3.8). |
 | `.shai-vintage` | Data vintage badge (T3.6). |
 | `.shai-vintage-dot` | Vintage badge status dot. |

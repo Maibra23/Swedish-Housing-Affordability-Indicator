@@ -21,6 +21,7 @@ import streamlit as st
 
 from src.kontantinsats.charts import affordability_gap_chart, comparison_barchart, fmt_delta_sek, format_tkr
 from src.kontantinsats.engine import BASELINE_REGIME, REGIMES, compare_regimes
+from src.kontantinsats.sparar import render_savings_ruler
 from src.kontantinsats.regions import (
     _LAN_NAMES,
     REGIME_ACCENT_COLORS,
@@ -31,6 +32,7 @@ from src.ui.chart_theme import get_chart_layout
 from src.ui.components import (
     _compact,
     card_header,
+    delta_meta,
     format_pct,
     format_sek,
     format_dec,
@@ -246,6 +248,15 @@ def render_villa_vs_bostadsratt(ctx: Context) -> None:
                           f"{_br_res['years_to_save']:.1f}".replace(".", ",") + L("ki.ar"))
                 st.metric(L("ki.manadskostnad"),
                           f"{format_sek(_br_res['monthly_total'])} SEK")
+            # The two saving times again, on one scale. As figures in two
+            # columns the reader has to divide one by the other to see the
+            # ratio; drawn on a shared ruler the ratio is the picture.
+            render_savings_ruler(
+                _villa_res["years_to_save"],
+                _br_res["years_to_save"],
+                use_bostadsratt=use_bostadsratt,
+            )
+
             if use_bostadsratt:
                 st.caption(
                     L("ki.priskvot_villa_bostadsratt_v0_1f_bada_priser", v0=f"{_ratio:.1f}".replace(".", ","), v1=selected_name)
@@ -297,6 +308,11 @@ def render_baseline_kpis(ctx: Context) -> None:
 
 
 
+def _kpi(**card: object) -> None:
+    """One regime card metric. Compact: this row is five across, not four."""
+    st.markdown(kpi_card(compact=True, **card), unsafe_allow_html=True)  # type: ignore[arg-type]
+
+
 def render_regime_cards(ctx: Context) -> None:
     """One card per regulatory regime, with the delta against baseline."""
     baseline = ctx.baseline
@@ -333,33 +349,49 @@ def render_regime_cards(ctx: Context) -> None:
                     delta_cash = res["required_cash"] - baseline["required_cash"]
                     delta_years = res["years_to_save"] - baseline["years_to_save"]
                     delta_cost = res["monthly_total"] - baseline["monthly_total"]
+                    is_baseline = key == BASELINE_REGIME
 
-                    st.metric(
-                        "Kontantinsats",
+                    # The project's own KPI card rather than `st.metric`. Both
+                    # draw a value and a delta; only this one draws the delta in
+                    # the palette. Streamlit paints its own deltas green and red
+                    # from the theme, with no hook to recolour them, which left
+                    # this row as the one red-to-green scale left in the app.
+                    # `delta_meta` also keeps the arrow and the colour separate,
+                    # so the monthly cost can carry a direction without a verdict.
+                    cash_value, cash_unit = format_tkr(res["required_cash"]).rsplit(" ", 1)
+                    _kpi(
+                        label="Kontantinsats",
                         # Whole tkr in every card, so the row compares like with like.
-                        format_tkr(res["required_cash"]),
-                        delta=fmt_delta_sek(delta_cash, "tkr") if key != BASELINE_REGIME else None,
-                        delta_color="inverse",
-                        help=L("ki.kontantinsats_ar_eget_kapital_insats_som"),
+                        value=cash_value,
+                        unit=cash_unit,
+                        delta="" if is_baseline else (fmt_delta_sek(delta_cash, "tkr") or ""),
+                        # A larger down payment is worse for the reader.
+                        **delta_meta(0 if is_baseline else delta_cash, higher_is_better=False),
+                        tooltip=L("ki.kontantinsats_ar_eget_kapital_insats_som"),
                     )
-                    st.metric(
-                        L("ki.ar_att_spara"),
-                        f"{res['years_to_save']:.1f}".replace(".", ",") + L("ki.ar"),
+                    _kpi(
+                        label=L("ki.ar_att_spara"),
+                        value=f"{res['years_to_save']:.1f}".replace(".", ","),
+                        unit=L("ki.ar_2"),
                         delta=(
-                            (L("ki.v0_1f_ar", v0=delta_years).replace(".", ","))
-                            if (key != BASELINE_REGIME and abs(delta_years) >= 0.05)
-                            else None
+                            L("ki.v0_1f_ar", v0=delta_years)
+                            .replace(".", ",")
+                            .replace("-", "−")
+                            if not is_baseline and abs(delta_years) >= 0.05
+                            else ""
                         ),
-                        delta_color="inverse",
-                        help=L("ki.antal_ar_for_att_spara_kontantinsatsen_vid_2"),
+                        **delta_meta(0 if is_baseline else delta_years, higher_is_better=False),
+                        tooltip=L("ki.antal_ar_for_att_spara_kontantinsatsen_vid_2"),
                     )
-                    st.metric(
-                        L("ki.manadskostnad"),
-                        f"{format_sek(res['monthly_total'])} SEK",
-                        delta=fmt_delta_sek(delta_cost) if key != BASELINE_REGIME else None,
-                        # Not coloured: a lower payment is often just less amortisation.
-                        delta_color="off",
-                        help=L("ki.summa_amortering_rantekostnad_per_manad"),
+                    _kpi(
+                        label=L("ki.manadskostnad"),
+                        value=format_sek(res["monthly_total"]),
+                        unit="SEK",
+                        delta="" if is_baseline else (fmt_delta_sek(delta_cost) or ""),
+                        # No verdict: a lower payment is often just less
+                        # amortisation, which is saving rather than a saving.
+                        **delta_meta(0 if is_baseline else delta_cost, higher_is_better=None),
+                        tooltip=L("ki.summa_amortering_rantekostnad_per_manad"),
                     )
 
                     if key == "pre_2010":

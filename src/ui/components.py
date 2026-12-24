@@ -140,6 +140,7 @@ def kpi_card(
     delta_sentiment: str = "neutral",
     variant: str = "default",
     tooltip: str | None = None,
+    compact: bool = False,
 ) -> str:
     """Return HTML for a KPI card.
 
@@ -155,6 +156,9 @@ def kpi_card(
             Use :func:`delta_meta` rather than setting the two by hand.
         variant: "default", "accent", "danger", or "success".
         tooltip: Optional tooltip text shown on hover.
+        compact: Smaller type and padding, for a row of five rather than four.
+            Without it the regime cards on Sida 04 wrap their labels and their
+            amounts mid-word in a column about 140px wide.
     """
     delta_html = ""
     if delta:
@@ -166,9 +170,10 @@ def kpi_card(
     unit_html = f'<span class="shai-kpi-unit">{unit}</span>' if unit else ""
     tip_attr = f'title="{_escape_attr(tooltip, quote=True)}"' if tooltip else ""
     tip_class = " shai-kpi-card--tipped" if tooltip else ""
+    size_class = " shai-kpi-card--compact" if compact else ""
 
     return f"""
-    <div class="shai-kpi-card variant-{variant}{tip_class}" {tip_attr}>
+    <div class="shai-kpi-card variant-{variant}{tip_class}{size_class}" {tip_attr}>
         <div class="shai-kpi-label">{label}</div>
         <div class="shai-kpi-value">{value}{unit_html}</div>
         {delta_html}

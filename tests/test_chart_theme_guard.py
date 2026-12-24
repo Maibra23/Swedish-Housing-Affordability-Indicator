@@ -232,9 +232,9 @@ def test_no_builtin_plotly_colorscale_names() -> None:
 def test_the_county_palette_covers_every_county_and_stays_legible() -> None:
     """21 counties need 21 distinguishable colours, each readable as a thin line.
 
-    3:1 against the white card is the point a 2px stroke stays visible. The
-    palette is generated and then darkened per colour to clear it, so a future
-    edit that lightens one for aesthetic reasons fails here rather than in a
+    3:1 against the panel is the point a 2px stroke stays visible. The
+    palette is generated and then lightened per colour to clear it, so a future
+    edit that darkens one for aesthetic reasons fails here rather than in a
     reader's eyes.
     """
     assert len(COUNTY_PALETTE) == 21, "Sweden has 21 counties"
@@ -249,8 +249,8 @@ def test_the_county_palette_covers_every_county_and_stays_legible() -> None:
         return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
 
     for colour in COUNTY_PALETTE:
-        contrast = 1.05 / (relative_luminance(colour) + 0.05)
-        assert contrast >= 3.0, f"{colour} is {contrast:.2f}:1 against white"
+        contrast = (relative_luminance(colour) + 0.05) / (relative_luminance(COLORS["card_bg"]) + 0.05)
+        assert contrast >= 3.0, f"{colour} is {contrast:.2f}:1 against the panel"
 
 
 def test_the_token_modules_are_where_the_colours_live() -> None:

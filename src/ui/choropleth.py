@@ -27,7 +27,7 @@ from folium.features import DivIcon
 from folium.template import Template
 import streamlit.components.v1 as components
 
-from src.ui.css import DIVERGING_SCALE
+from src.ui.css import COLORS, DIVERGING_SCALE
 from src.ui.map_legend import colormap_legend_html
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -40,14 +40,14 @@ GEOJSON_PATH = PROJECT_ROOT / "data" / "geo" / "kommuner.geojson"
 MAP_TILES = {
     "url": (
         "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/"
-        "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+        "World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
     ),
     "attribution": "Tiles &copy; Esri: Esri, DeLorme, NAVTEQ",
-    "name": "Ljus gråskala",
+    "name": "Mörk gråskala",
     "max_zoom": 16,
     # Drawn behind the tiles so an unreachable host degrades to a clean canvas
     # rather than a black void.
-    "background": "#F2F3F5",
+    "background": COLORS["hover"],
 }
 
 # Initial map zoom; labels appear only after this many zoom-in steps from here.
@@ -276,28 +276,31 @@ def _map_html(
         z_val = feature["properties"].get("_z", 0.0)
         return {
             "fillColor": colormap(z_val),
-            "color": "#CCCCCC",
+            "color": COLORS["text_tertiary"],
             "weight": 0.5,
             "fillOpacity": 0.82,
         }
 
     def _highlight(feature: dict) -> dict:
         return {
-            "color": "#1A1A2E",
+            "color": COLORS["text_primary"],
             "weight": 2.0,
             "fillOpacity": 0.95,
         }
 
+    # The panel colour, not the sheet: a tooltip sits over the map and needs an
+    # edge of its own. It was `#ffffff` in lower case, which is why the move to
+    # the blueprint palette turned the text white and left the box white with it.
     tooltip_css = (
-        "font-family: 'Source Sans Pro', sans-serif;"
+        "font-family: 'Work Sans', sans-serif;"
         "font-size: 13px;"
         "line-height: 1.5;"
-        "background: #ffffff;"
-        "border: 1px solid #E5E7EB;"
+        f"background: {COLORS['card_bg']};"
+        f"border: 1px solid {COLORS['border']};"
         "border-radius: 6px;"
         "padding: 12px 14px;"
-        "box-shadow: 0 4px 16px rgba(0,0,0,0.10);"
-        "color: #1A1A2E;"
+        "box-shadow: 0 4px 16px rgba(0,0,0,0.35);"
+        f"color: {COLORS['text_primary']};"
     )
 
     folium.GeoJson(

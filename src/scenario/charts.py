@@ -133,7 +133,7 @@ def rate_price_surface(
             marker=dict(
                 size=15,
                 symbol="circle-open",
-                line=dict(width=3, color=COLORS["primary"]),
+                line=dict(width=3, color=COLORS["text_primary"]),
             ),
             hovertemplate=L("sc.yta_du_ar_har"),
             showlegend=False,

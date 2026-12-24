@@ -20,13 +20,17 @@ from src.ui.labels import L
 from src.ui.tokens import COLORS
 
 def fmt_delta_sek(delta: float, unit: str = "SEK") -> str | None:
-    """Format a SEK delta for an ``st.metric`` card, in one fixed unit.
+    """Format a SEK delta for a KPI card, in one fixed unit.
 
     The unit used to switch to tkr at 10 000, so one row of regime cards showed
-    "-9 078 SEK" beside "-15 tkr". The caller now picks the unit per metric:
+    "\u22129 078 SEK" beside "\u221215 tkr". The caller now picks the unit per metric:
     tkr for down payments, SEK for monthly costs.
 
-    The sign stays an ASCII hyphen: ``st.metric`` reads it to choose the arrow.
+    The sign is a typographic minus. It was an ASCII hyphen while ``st.metric``
+    drew these cards, because Streamlit read the string back to choose its
+    arrow. The regime cards now draw their own arrow from ``delta_meta``, so
+    nothing parses this text any more and it can follow the same rule as every
+    other negative number on the site.
 
     Args:
         delta: Change in SEK.
@@ -39,7 +43,8 @@ def fmt_delta_sek(delta: float, unit: str = "SEK") -> str | None:
         return None
     value = delta / 1_000 if unit == "tkr" else delta
     sign = "+" if value > 0 else ""
-    return f"{sign}{value:,.0f}".replace(",", "\u00A0") + "\u00A0" + unit
+    text = f"{sign}{value:,.0f}".replace(",", "\u00A0").replace("-", "\u2212")
+    return text + "\u00A0" + unit
 
 
 def format_tkr(value: float) -> str:

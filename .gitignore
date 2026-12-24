@@ -72,3 +72,6 @@ data/*.duckdb.wal
 # Local development settings
 .cursor/
 .claude/
+
+# Release QA screenshots (before/after pairs, regenerated on demand)
+qa/out/

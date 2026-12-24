@@ -1,7 +1,10 @@
-"""Shell CSS: the font import, custom properties, Streamlit chrome and the sidebar.
+"""Shell CSS: custom properties, Streamlit chrome and the sidebar.
 
-    Carries the opening `<style>` tag and the Google Fonts `@import`, which must
-    come first in the composed sheet — an `@import` after any rule is ignored.
+    Carries the opening `<style>` tag, so it stays first in the composed sheet.
+    There is no `@import` any more: Work Sans and DM Mono are declared as
+    `[[theme.fontFaces]]` in `.streamlit/config.toml` and served from
+    `static/fonts`, so the app asks Google for nothing at runtime and renders
+    the same offline.
 
 Split out of the 902-line `css.py` by T3.3 (Finding K). The slices are contiguous
 and **order-preserving**: CSS resolves equal-specificity conflicts by source
@@ -13,7 +16,6 @@ from __future__ import annotations
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@300;400;600;700&display=swap');
 
 /* ---- CSS custom properties ---- */
 :root {
@@ -27,8 +29,8 @@ CSS = """
 
 /* ---- Root overrides ---- */
 html, body, [class*="css"] {
-    font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
-    color: #1A1A2E;
+    font-family: 'Work Sans', sans-serif;
+    color: #FFFFFF;
 }
 .main .block-container {
     padding: 32px 40px;
@@ -83,7 +85,7 @@ header[data-testid="stHeader"] {
         top: 10px;
         left: 10px;
         z-index: 1000;
-        background: #0B1F3F;
+        background: #0E2742;
         color: #FFFFFF;
         border-radius: 6px;
         padding: 4px;
@@ -102,12 +104,12 @@ header[data-testid="stHeader"] {
 }
 
 /* ---- App background ---- */
-.stApp { background-color: #F7F8FA; }
+.stApp { background-color: #1B4066; }
 
 /* ---- Main content text color ---- */
 [data-testid="stMain"],
 [data-testid="stMain"] .block-container {
-    color: #1A1A2E;
+    color: #FFFFFF;
 }
 [data-testid="stMain"],
 [data-testid="stSidebar"] {
@@ -117,11 +119,11 @@ header[data-testid="stHeader"] {
 
 /* ---- Sidebar dark navy ---- */
 section[data-testid="stSidebar"] {
-    background-color: #0B1F3F;
+    background-color: #0E2742;
     color: #FFFFFF;
     min-width: 260px !important;
     width: 260px !important;
-    border-right: 1px solid #EEF0F3;
+    border-right: 1px solid #6E8DAF;
 }
 section[data-testid="stSidebar"] > div {
     width: 260px !important;
@@ -141,7 +143,21 @@ section[data-testid="stSidebar"] p {
 }
 section[data-testid="stSidebar"] .stSelectbox label,
 section[data-testid="stSidebar"] .stRadio label {
-    color: #9CA3AF !important;
+    color: #B4C7DA !important;
+}
+
+/* Navigation labels. Streamlit clips a page link with an ellipsis rather than
+   wrapping it, and the sidebar is a fixed 260px, so the longest label has a
+   fixed budget: at 16px Work Sans "Metodologi och källor" needed 169px of a
+   160px box and arrived as "Metodologi och källc". 14.5px fits every label
+   with room to spare, and the browser test now measures them, so the next long
+   page name fails there rather than in the sidebar.
+   The label is a paragraph inside a markdown container inside the link's span,
+   and that container sets its own size, so a rule on the span alone is
+   overridden by the time it reaches the text. */
+section[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] span,
+section[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] p {
+    font-size: 14.5px !important;
 }
 
 /* ---- Sidebar brand (KRI-style) ---- */
@@ -151,11 +167,11 @@ section[data-testid="stSidebar"] .stRadio label {
     margin-bottom: 16px;
 }
 .shai-brand-mark {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    color: #C4A35A;
+    color: #FFD84D;
     font-weight: 600;
     padding-left: var(--shai-brand-bar-offset);
     position: relative;
@@ -167,11 +183,11 @@ section[data-testid="stSidebar"] .stRadio label {
     top: 0;
     width: 4px;
     height: 16px;
-    background: #C4A35A;
+    background: #FFD84D;
     border-radius: 1px;
 }
 .shai-brand-title {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 17px;
     font-weight: 700;
     color: #FFFFFF;
@@ -179,16 +195,16 @@ section[data-testid="stSidebar"] .stRadio label {
     line-height: 1.3;
 }
 .shai-brand-sub {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 12px;
-    color: #9CA3AF;
+    color: #B4C7DA;
 }
 .shai-sidebar-section-label {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    color: #9CA3AF;
+    color: #B4C7DA;
     font-weight: 600;
     margin-bottom: 8px;
 }
@@ -210,31 +226,39 @@ section[data-testid="stSidebarContent"] a[href]:hover {
     color: #FFFFFF !important;
 }
 section[data-testid="stSidebarContent"] a[href][aria-current="page"] {
-    background: rgba(196, 163, 90, 0.12);
+    background: rgba(255, 216, 77, 0.12);
     color: #FFFFFF !important;
-    border-left-color: #C4A35A;
+    border-left-color: #FFD84D;
 }
 
 /* ---- Control label (sidebar) ---- */
 .shai-control-label {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: var(--shai-label-track);
-    color: #9CA3AF;
+    color: #B4C7DA;
     font-weight: 600;
     margin-bottom: 6px;
 }
 /* Streamlit wraps label copy in <span>; sidebar span { white } was overriding these */
 section[data-testid="stSidebar"] .shai-control-label,
 section[data-testid="stSidebar"] .shai-control-label span {
-    color: #C4A35A !important;
+    color: #FFD84D !important;
 }
 section[data-testid="stSidebar"] .shai-risk-legend-row span:not(.shai-risk-legend-dot) {
     color: rgba(255, 255, 255, 0.92) !important;
 }
 
 /* ---- Sidebar pills/chips ---- */
+/* Inline code. Streamlit's dark theme paints `code` a green that belongs to no
+   token here, and it reached the page wherever Markdown used backticks: the
+   footer version badge, the methodology formulas, the variable names in the
+   source tables. One rule, so a green never means anything by accident. */
+[data-testid="stMain"] code, [data-testid="stSidebar"] code {
+    color: #C9D8E8;
+}
+
 /* st.pills markup differs by Streamlit version, and Streamlit Cloud installs the
    newest release the requirement allows, so every rule names both shapes:
      1.55:  <button kind="pills|pillsActive">, selection only in `kind`
@@ -246,7 +270,7 @@ section[data-testid="stSidebar"] .shai-risk-legend-row span:not(.shai-risk-legen
    forces those white with !important. */
 section[data-testid="stSidebar"] [data-testid="stButtonGroup"] button,
 section[data-testid="stSidebar"] [data-testid="stButtonGroup"] button :is(span, p) {
-    font-family: 'IBM Plex Mono', monospace !important;
+    font-family: 'DM Mono', monospace !important;
     font-size: 11px !important;
     color: rgba(255,255,255,0.85) !important;
 }
@@ -265,18 +289,18 @@ section[data-testid="stSidebar"] [data-testid="stButtonGroup"] button:is(:hover,
     color: #FFFFFF !important;
 }
 section[data-testid="stSidebar"] [data-testid="stButtonGroup"] button:is(:active, [data-pressed="true"]) {
-    background: rgba(196, 163, 90, 0.35) !important;
-    border-color: #C4A35A !important;
+    background: rgba(255, 216, 77, 0.35) !important;
+    border-color: #FFD84D !important;
 }
 /* Selected, in every interaction state: solid gold with navy text. */
 section[data-testid="stSidebar"] [data-testid="stButtonGroup"] button:is([kind="pillsActive"], [data-selected="true"]),
 section[data-testid="stSidebar"] [data-testid="stButtonGroup"] button:is([kind="pillsActive"], [data-selected="true"]):is(:hover, [data-hovered="true"], :focus, :focus-visible, :active, [data-pressed="true"]) {
-    background: #C4A35A !important;
-    border-color: #C4A35A !important;
+    background: #FFD84D !important;
+    border-color: #FFD84D !important;
 }
 section[data-testid="stSidebar"] [data-testid="stButtonGroup"] button:is([kind="pillsActive"], [data-selected="true"]),
 section[data-testid="stSidebar"] [data-testid="stButtonGroup"] button:is([kind="pillsActive"], [data-selected="true"]) :is(span, p) {
-    color: #0B1F3F !important;
+    color: #0E2742 !important;
     font-weight: 500 !important;
 }
 section[data-testid="stSidebar"] [data-testid="stButtonGroup"] [role="radiogroup"],
@@ -309,7 +333,7 @@ section[data-testid="stSidebar"] [data-testid="stButtonGroup"] [role="tablist"] 
 /* ---- Sidebar footer ---- */
 .shai-sidebar-footer {
     font-size: 10px;
-    color: #6B7280;
+    color: #C9D8E8;
     margin-top: 32px;
     padding-top: 12px;
     border-top: 1px solid rgba(255,255,255,0.1);

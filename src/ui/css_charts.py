@@ -20,7 +20,7 @@ CSS = """/* ---- Chart legend in the page, not in the figure ---- */
     margin: 4px 0 2px 0;
     font-size: 12px;
     line-height: 1.4;
-    color: #4B5563;
+    color: #C9D8E8;
 }
 .shai-legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .shai-legend-swatch { width: 14px; height: 3px; border-radius: 2px; flex-shrink: 0; }
@@ -28,7 +28,7 @@ CSS = """/* ---- Chart legend in the page, not in the figure ---- */
 /* ---- Map colour scale in the page, not in the map ---- */
 /* branca's legend is a fixed 450 px SVG; on a narrower map both ends and the
    caption were cut. This bar takes the map's width and the caption wraps. */
-.shai-map-legend { margin: 8px 0 2px 0; font-size: 12px; line-height: 1.4; color: #4B5563; }
+.shai-map-legend { margin: 8px 0 2px 0; font-size: 12px; line-height: 1.4; color: #C9D8E8; }
 .shai-map-legend-bar { height: 10px; border-radius: 2px; }
 .shai-map-legend-ticks { position: relative; height: 18px; font-variant-numeric: tabular-nums; }
 .shai-map-legend-ticks span { position: absolute; top: 2px; white-space: nowrap; }

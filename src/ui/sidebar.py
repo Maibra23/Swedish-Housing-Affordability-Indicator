@@ -11,6 +11,7 @@ import streamlit as st
 
 from src.provenance import complete_case_max_year, first_year, generated_at
 from src.ui.filters import RISK_LABELS
+from src.ui.tokens import COLORS
 from src.ui.version import APP_VERSION  # re-exported for app.py and Sida 06
 
 PAGES = [
@@ -64,7 +65,7 @@ def footer_html() -> str:
     return f"""
         <div class="shai-sidebar-footer">
             <div>Data uppdaterad: {data_vintage()}</div>
-            <div style="margin-top:4px;font-size:10px;color:#8A8FA8;">v{APP_VERSION}</div>
+            <div style="margin-top:4px;font-size:10px;color:{COLORS["text_tertiary"]};">v{APP_VERSION}</div>
         </div>
     """
 
@@ -136,15 +137,15 @@ def render_sidebar() -> dict:
         <div class="shai-control-label">Riskfilter</div>
         <div class="shai-risk-legend">
             <div class="shai-risk-legend-row">
-                <span class="shai-risk-legend-dot" style="background:#2E7D5B;"></span>
+                <span class="shai-risk-legend-dot" style="background:#8EC5F0;"></span>
                 <span>Låg risk</span>
             </div>
             <div class="shai-risk-legend-row">
-                <span class="shai-risk-legend-dot" style="background:#D4A03C;"></span>
+                <span class="shai-risk-legend-dot" style="background:#E8DDB5;"></span>
                 <span>Medelrisk</span>
             </div>
             <div class="shai-risk-legend-row">
-                <span class="shai-risk-legend-dot" style="background:#B94A48;"></span>
+                <span class="shai-risk-legend-dot" style="background:#F39A72;"></span>
                 <span>Hög risk</span>
             </div>
         </div>
