@@ -2,7 +2,13 @@
 
 Notable changes to SHAI. Dates are the day the work landed on `main`.
 
-## 1.0.0 — the Ritning release
+## 1.3.0 — the Ritning release
+
+The design plan called this "v1.0", meaning the first release of the identity
+rather than of the software. The package version has been 1.3.0 since before
+this work, and `pyproject.toml`, the README, the sidebar and the page footer
+all say so, so the tag follows the version the app reports rather than
+introducing a second numbering beside it.
 
 The first release with an identity of its own. The whole app is a blueprint:
 white line work on blueprint blue, inside a drawn frame, on a 24 and 120 px
