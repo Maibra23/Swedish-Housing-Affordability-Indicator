@@ -276,7 +276,7 @@ def _map_html(
         z_val = feature["properties"].get("_z", 0.0)
         return {
             "fillColor": colormap(z_val),
-            "color": "#CCCCCC",
+            "color": COLORS["text_tertiary"],
             "weight": 0.5,
             "fillOpacity": 0.82,
         }

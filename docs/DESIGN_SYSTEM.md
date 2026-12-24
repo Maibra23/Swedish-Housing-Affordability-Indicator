@@ -90,7 +90,7 @@ font and draws it in another: `tests/test_chart_text_fits.py` guards this.
 
 ## 3. Class inventory
 
-Every `.shai-*` class in the composed stylesheet. 100 in total.
+Every `.shai-*` class in the composed stylesheet. 101 in total.
 
 | Class | Purpose |
 |-------|---------|
@@ -144,6 +144,7 @@ Every `.shai-*` class in the composed stylesheet. 100 in total.
 | `.shai-interpret-dot` | Severity marker on an interpretation line. |
 | `.shai-kommun-name` | Municipality name cell. |
 | `.shai-kpi-card` | KPI tile. |
+| `.shai-kpi-card--compact` | KPI card at five across: smaller type, tighter padding, numbers kept on one line. |
 | `.shai-kpi-card--tipped` | KPI tile carrying a tooltip. |
 | `.shai-kpi-delta` | KPI change indicator. |
 | `.shai-kpi-label` | KPI caption. |

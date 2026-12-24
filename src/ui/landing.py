@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from src.ui.chart_theme import CHART_PALETTE
 from src.ui.components import _compact, _panel_facts
 from src.ui.labels import L
 from src.ui.tokens import COLORS
@@ -100,8 +101,8 @@ def render_index_visual_block() -> None:
     weights = [
         ("Pris i förhållande till inkomst", 35, COLORS["secondary"]),
         ("Bolåneränta", 25, COLORS["accent"]),
-        ("Arbetslöshet", 20, "#7B68A8"),
-        ("Inflation (KPIF)", 20, "#D4785A"),
+        ("Arbetslöshet", 20, CHART_PALETTE[4]),
+        ("Inflation (KPIF)", 20, CHART_PALETTE[5]),
     ]
 
     bars_html = ""
@@ -135,11 +136,11 @@ def render_index_visual_block() -> None:
             </defs>
 
             <!-- Input indicators -->
-            <rect x="0" y="8" width="110" height="26" rx="4" fill="rgba(74,111,165,0.1)" stroke="#A9D3F5" stroke-width="1"/>
+            <rect x="0" y="8" width="110" height="26" rx="4" fill="rgba(169,211,245,0.1)" stroke="#A9D3F5" stroke-width="1"/>
             <text x="55" y="25" text-anchor="middle" fill="#A9D3F5" font-size="10" font-family="'Work Sans', sans-serif" font-weight="600">Inkomst</text>
 
-            <rect x="0" y="42" width="110" height="26" rx="4" fill="rgba(61,139,110,0.1)" stroke="#3D8B6E" stroke-width="1"/>
-            <text x="55" y="59" text-anchor="middle" fill="#3D8B6E" font-size="10" font-family="'Work Sans', sans-serif" font-weight="600">Bostadspris</text>
+            <rect x="0" y="42" width="110" height="26" rx="4" fill="rgba(222,115,172,0.1)" stroke="#DE73AC" stroke-width="1"/>
+            <text x="55" y="59" text-anchor="middle" fill="#DE73AC" font-size="10" font-family="'Work Sans', sans-serif" font-weight="600">Bostadspris</text>
 
             <rect x="0" y="76" width="110" height="26" rx="4" fill="rgba(196,163,90,0.1)" stroke="#FFD84D" stroke-width="1"/>
             <text x="55" y="93" text-anchor="middle" fill="#FFD84D" font-size="10" font-family="'Work Sans', sans-serif" font-weight="600">Ränta och amortering</text>

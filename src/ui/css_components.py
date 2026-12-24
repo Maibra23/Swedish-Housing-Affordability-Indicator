@@ -128,6 +128,21 @@ CSS = """/* ---- Page header (full row) ---- */
 .shai-kpi-delta.shai-mood-neutral { color: #C9D8E8; }
 .shai-kpi-card--tipped { cursor: help; }
 
+/* ---- Compact KPI card: five across, not four ----
+   The regime row on Sida 04 puts five cards where every other page puts four,
+   in a column about 140px wide, which wrapped the labels mid-word and broke
+   amounts between their digits. The text-fit guards miss that, because wrapped
+   text is not clipped text. The Streamlit metric widget these cards replaced
+   carried its own smaller clamp, below; this is the same for our own card.
+   keep-all is the load-bearing half: amounts are written with non-breaking
+   spaces, so each is one token that stays on one line unless a rule allows a
+   break inside it. */
+.shai-kpi-card--compact { padding: 14px 15px; }
+.shai-kpi-card--compact .shai-kpi-label { font-size: 9.5px; letter-spacing: 0.5px; margin-bottom: 6px; }
+.shai-kpi-card--compact .shai-kpi-value { font-size: clamp(15px, 1.5vw, 23px); overflow-wrap: normal; word-break: keep-all; }
+.shai-kpi-card--compact .shai-kpi-unit { font-size: 11px; }
+.shai-kpi-card--compact .shai-kpi-delta { font-size: 11px; }
+
 /* ---- Streamlit metric widget: wrap long values rather than clipping them ----
    Streamlit sets white-space:nowrap and text-overflow:ellipsis on a <p> nested
    inside stMetricValue, not on the container, so a rule aimed at the container

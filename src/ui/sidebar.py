@@ -11,6 +11,7 @@ import streamlit as st
 
 from src.provenance import complete_case_max_year, first_year, generated_at
 from src.ui.filters import RISK_LABELS
+from src.ui.tokens import COLORS
 from src.ui.version import APP_VERSION  # re-exported for app.py and Sida 06
 
 PAGES = [
@@ -64,7 +65,7 @@ def footer_html() -> str:
     return f"""
         <div class="shai-sidebar-footer">
             <div>Data uppdaterad: {data_vintage()}</div>
-            <div style="margin-top:4px;font-size:10px;color:#8A8FA8;">v{APP_VERSION}</div>
+            <div style="margin-top:4px;font-size:10px;color:{COLORS["text_tertiary"]};">v{APP_VERSION}</div>
         </div>
     """
 
