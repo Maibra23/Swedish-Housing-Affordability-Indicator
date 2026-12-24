@@ -21,7 +21,8 @@ here is absent from the stylesheet, or a class in the stylesheet is absent here.
 | `src/ui/formatting.py` | Swedish number formatting: decimal comma, true minus, `%` and `×` with their spacing |
 | `src/ui/css_layout.py` | Custom properties, Streamlit chrome, sidebar |
 | `src/ui/css_ritning.py` | Blueprint grid, drawn frame, dimension drawing |
-| `src/ui/css_components.py` | Page header, KPI, card, pill, table, explanation, help, vintage |
+| `src/ui/css_components.py` | Page header, card, pill, table, explanation, help, vintage |
+| `src/ui/css_kpi.py` | KPI card, its compact variant, and the Streamlit metric widget |
 | `src/ui/css_landing.py` | Hero, stat strip, weight bars, steps, nav cards, credibility |
 | `src/ui/css_responsive.py` | Breakpoints and accessibility, plus the closing style tag |
 | `src/ui/css.py` | Composes the above **in cascade order** and injects once |
@@ -90,7 +91,7 @@ font and draws it in another: `tests/test_chart_text_fits.py` guards this.
 
 ## 3. Class inventory
 
-Every `.shai-*` class in the composed stylesheet. 101 in total.
+Every `.shai-*` class in the composed stylesheet. 102 in total.
 
 | Class | Purpose |
 |-------|---------|
@@ -185,6 +186,7 @@ Every `.shai-*` class in the composed stylesheet. 101 in total.
 | `.shai-step-text` | Step description. |
 | `.shai-step-title` | Step title. |
 | `.shai-steps` | Pipeline step row. |
+| `.shai-table-scroll` | Scroll box around a table whose columns cannot shrink. |
 | `.shai-table` | The one table style. Produced only by `data_table.py` (T3.8). |
 | `.shai-vintage` | Data vintage badge (T3.6). |
 | `.shai-vintage-dot` | Vintage badge status dot. |
