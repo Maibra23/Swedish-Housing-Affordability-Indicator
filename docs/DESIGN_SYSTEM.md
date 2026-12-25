@@ -91,7 +91,7 @@ font and draws it in another: `tests/test_chart_text_fits.py` guards this.
 
 ## 3. Class inventory
 
-Every `.shai-*` class in the composed stylesheet. 102 in total.
+Every `.shai-*` class in the composed stylesheet. 104 in total.
 
 | Class | Purpose |
 |-------|---------|
@@ -169,7 +169,9 @@ Every `.shai-*` class in the composed stylesheet. 102 in total.
 | `.shai-section` | Landing section block. |
 | `.shai-section-title` | Landing section heading. |
 | `.shai-ritning` | The dimension drawing (`src/ui/ritning.py`). |
-| `.shai-ritning-m` | Measurements on the drawing. |
+| `.shai-ritning-m` | Measurements on the drawing. Family only; the drawing writes its own size. |
+| `.shai-ritning-narrow` | The phone variant of a drawing, laid out for 400 units. |
+| `.shai-ritning-wide` | The desktop variant of a drawing, laid out for 860 units. |
 | `.shai-ritning-s` | Ruler figures on the drawing. |
 | `.shai-sidebar-brand` | Sidebar brand block. |
 | `.shai-sidebar-footer` | Sidebar footer. |
