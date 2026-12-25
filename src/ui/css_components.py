@@ -148,6 +148,17 @@ CSS = """/* ---- Page header (full row) ---- */
     overflow-x: auto;
     max-width: 100%;
 }
+/* The same courtesy for tables written as Markdown, which get no wrapper of
+   ours to hang it on. Four of them on Metodologi, 403 to 692 px wide, were
+   clipped at the container edge on a phone: the right-hand columns were not
+   narrow, they were unreachable, and no test saw it because the document
+   itself never scrolled sideways. Scoped to a container that holds a table directly,
+   so it cannot start clipping the glossary popovers, which are positioned
+   absolutely inside markdown of their own. */
+[data-testid="stMarkdownContainer"]:has(> table) {
+    overflow-x: auto;
+    max-width: 100%;
+}
 .shai-table {
     width: 100%;
     border-collapse: collapse;

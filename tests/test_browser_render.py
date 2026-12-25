@@ -202,3 +202,56 @@ def test_no_navigation_label_is_clipped(browser, base_url: str) -> None:
         assert not clipped, f"navigation labels cut off: {clipped}"
     finally:
         page.close()
+
+
+#: How far the main column can be scrolled sideways, and what sticks out.
+#:
+#: `documentElement.scrollWidth` is the wrong thing to measure. Streamlit gives
+#: `stMain` its own `overflow-x: auto`, so content wider than the phone scrolls
+#: *that* rather than the document: the document check stays at 390 and passes
+#: while the reader is dragging the entire page left and right to read a table.
+#: Four Markdown tables on Metodologi, up to 692 px, did exactly that.
+SIDEWAYS_JS = """
+() => {
+  const main = document.querySelector('[data-testid="stMain"]');
+  if (!main) return {missing: true};
+  const over = [];
+  main.querySelectorAll('table, svg, pre, img').forEach(el => {
+    const w = el.getBoundingClientRect().width;
+    if (w <= main.clientWidth + 1) return;
+    // Something between it and stMain must take the scrolling instead.
+    for (let p = el.parentElement; p && p !== main; p = p.parentElement) {
+      const x = getComputedStyle(p).overflowX;
+      if (x === 'auto' || x === 'scroll') return;
+    }
+    const name = String(el.className.baseVal ?? el.className).trim().slice(0, 30);
+    over.push(el.tagName.toLowerCase() + (name ? '.' + name : '') + ' ' + Math.round(w) + 'px');
+  });
+  return {scrollWidth: main.scrollWidth, clientWidth: main.clientWidth, over};
+}
+"""
+
+
+@pytest.mark.parametrize("key", PAGES)
+def test_only_the_wide_thing_scrolls_not_the_page(browser, base_url: str, key: str) -> None:
+    """At phone width the page must not scroll sideways; wide content scrolls itself.
+
+    Both halves matter and neither implies the other. A table can be reachable
+    and still be wrong, if reaching it means dragging the whole column; and a
+    page can sit still while its widest table is quietly cut off. So this
+    asserts that `stMain` has nothing to scroll, and names anything too wide
+    that has no scrolling parent of its own to do it instead.
+    """
+    page = _open(browser, base_url, PAGES[key], PHONE)
+    try:
+        r = page.evaluate(SIDEWAYS_JS)
+        assert not r.get("missing"), "no main container"
+        assert not r["over"], (
+            f"/{key}: too wide for the phone with nothing to scroll it: {r['over']}"
+        )
+        assert r["scrollWidth"] <= r["clientWidth"] + 1, (
+            f"/{key}: the page scrolls sideways, "
+            f"{r['scrollWidth']}px of content in {r['clientWidth']}px"
+        )
+    finally:
+        page.close()
