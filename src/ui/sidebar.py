@@ -22,6 +22,9 @@ PAGES = [
     ("pages/01_Riksoversikt.py", "Riksöversikt"),
     ("pages/02_Lan_jamforelse.py", "Länsjämförelse"),
     ("pages/03_Kommun_djupanalys.py", "Kommunanalys"),
+    # Beside Kommunanalys rather than last: it answers the same question about
+    # two municipalities that that page answers about one.
+    ("pages/07_Jamfor_kommuner.py", "Jämför kommuner"),
     ("pages/04_Kontantinsats.py", "Kontantinsatsanalys"),
     ("pages/05_Scenario.py", "Scenariosimulator"),
     ("pages/06_Metodologi.py", "Metodologi och källor"),

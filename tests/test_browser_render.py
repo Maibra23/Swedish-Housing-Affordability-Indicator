@@ -38,6 +38,7 @@ PAGES = {
     "ki": "/Kontantinsats",
     "sc": "/Scenario",
     "mt": "/Metodologi",
+    "jf": "/Jamfor_kommuner",
 }
 DESKTOP = {"width": 1440, "height": 900}
 PHONE = {"width": 390, "height": 844}

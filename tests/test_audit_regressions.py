@@ -329,7 +329,12 @@ def test_scenario_copy_fixes() -> None:
 def test_methodology_lists_every_limitation(year: int) -> None:
     text = visible_text(render(PAGE["mt"], year))
     found = sorted({int(n) for n in re.findall(r"\*\*F(\d+)\*\*", text)})
-    assert found == list(range(1, 19))
+    # F19, the sales count behind each mean price, joined the register in
+    # the certainty work. The range is spelled out rather than taken from
+    # the register itself: the point of this guard is that the page shows
+    # every limitation, which a check against the register's own contents
+    # could not catch.
+    assert found == list(range(1, 20))
 
 
 # ── Copy that must not come back (A-10, A-15) ────────────────────────

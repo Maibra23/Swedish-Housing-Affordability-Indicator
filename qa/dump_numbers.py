@@ -25,6 +25,7 @@ PAGES = {
     "04_kontantinsats": "/Kontantinsats",
     "05_scenario": "/Scenario",
     "06_metodologi": "/Metodologi",
+    "07_jamfor_kommuner": "/Jamfor_kommuner",
 }
 NUMBER = re.compile(r"[−-]?\d[\d  ]*(?:,\d+)?\s*(?:%|SEK|tkr|år|×|pp)?")
 
