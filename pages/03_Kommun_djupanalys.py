@@ -32,12 +32,14 @@ from src.ui.components import (
     footer_note,
     format_dec,
     format_pct,
+    format_swedish_int,
     delta_meta,
     kpi_card,
     page_title,
     render_kpi_row,
     vintage_badge,
 )
+from src.indices.price_certainty import MIN_SALES, is_thin
 from src.ui.chart_theme import get_chart_layout, CHART_PALETTE
 from src.indices.kommun_components import attribute_change, cost_rate
 from src.projection import HIGH_MORTGAGE_RATE, INCOME_GROWTH, PRICE_GROWTH
@@ -134,6 +136,32 @@ if len(latest) > 0:
             tooltip=L("kd.bolaneranta_tooltip"),
         ),
     ])
+
+    # How firmly the price above is established. The KPI row states a level;
+    # this says how much of that level is signal. See F19 in METHODOLOGY.
+    with st.container(border=True):
+        st.markdown(
+            card_header(
+                L("pc.kommun_underlag_rubrik"),
+                f"{selected_kommun} · {selected_year}",
+                L("pc.antal_forsaljningar").upper(),
+            ),
+            unsafe_allow_html=True,
+        )
+        _n_sales = lat.get("n_sales")
+        if pd.isna(_n_sales):
+            st.markdown(L("pc.kommun_saknas", v0=selected_kommun, v1=selected_year))
+        else:
+            _n_fmt = format_swedish_int(int(_n_sales))
+            if is_thin(_n_sales):
+                st.markdown(
+                    L("pc.kommun_fa", v0=selected_kommun, v1=_n_fmt,
+                      v2=selected_year, v3=MIN_SALES)
+                )
+            else:
+                st.markdown(
+                    L("pc.kommun_manga", v0=selected_kommun, v1=_n_fmt, v2=selected_year)
+                )
 
 st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
 

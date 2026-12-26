@@ -18,6 +18,7 @@ from typing import Callable
 
 import pandas as pd
 
+from src.indices.price_certainty import is_thin
 from src.ui.components import risk_pill
 
 
@@ -108,6 +109,18 @@ def render_table(
     )
 
 
+def _name_with_certainty(row: pd.Series) -> str:
+    """The municipality name, marked when its price rests on few sales.
+
+    An asterisk rather than a column of its own: these tables are read on a
+    phone, where a sixth column would have to come out of the five that carry
+    the ranking. The footnote under each table says what it means, so the mark
+    is never the only thing carrying it.
+    """
+    name = str(row.get("region_name", ""))
+    return f"{name}*" if is_thin(row.get("n_sales")) else name
+
+
 def ranking_columns(*, rank_header: str, name_header: str, headers: list[str]) -> list[Column]:
     """Columns for the standard municipality ranking table.
 
@@ -122,7 +135,7 @@ def ranking_columns(*, rank_header: str, name_header: str, headers: list[str]) -
     z_header, value_header, risk_header = headers
     return [
         Column(rank_header, lambda row: str(row["_rank"]), kind="rank"),
-        Column(name_header, lambda row: str(row.get("region_name", "")), kind="name"),
+        Column(name_header, _name_with_certainty, kind="name"),
         Column(z_header, lambda row: f"{row.get('z_c', 0):.2f}", numeric=True),
         Column(value_header, lambda row: f"{row.get('version_c', 0):.1f}", numeric=True),
         Column(risk_header, lambda row: risk_pill(row.get("risk_c", "medel")), kind="pill"),

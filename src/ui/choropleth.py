@@ -17,6 +17,7 @@ import pandas as pd
 import streamlit as st
 
 from src.ui.labels import L
+from src.ui.map_tooltip import tooltip_rows
 from src.ui.map_labels import (
     _label_latlon,
     _mean_latlon_from_geometry,
@@ -195,34 +196,11 @@ def _map_html(
         The rendered map document, or an empty string when the GeoJSON is
         missing — the caller turns that into a warning.
     """
-    risk_labels = {"lag": "Låg", "medel": "Medel", "hog": "Hög"}
-
-    # Build per-code lookup with pre-formatted display strings
+    data_dict = tooltip_rows(
+        data, value_col=value_col, risk_col=risk_col, name_col=name_col
+    )
     sub = data.copy()
     sub["_code"] = sub["region_code"].astype(str).str.zfill(4)
-
-    data_dict: dict[str, dict] = {}
-    for _, row in sub.iterrows():
-        code = str(row["_code"])
-        z_val = float(row.get(value_col, 0))
-        vc = float(row.get("version_c", 0))
-        rank = row.get("rank_c", "—")
-        risk = str(row.get(risk_col, "medel"))
-        price = float(row.get("transaction_price_sek", 0))
-        income = float(row.get("median_income", 0))
-        unemp = float(row.get("unemployment_rate", 0))
-
-        data_dict[code] = {
-            "kommun_name": str(row.get(name_col, "") or "").strip(),
-            "z_score": z_val,
-            "risk_class": risk_labels.get(risk, risk),
-            "z_fmt": f"{z_val:+.2f}".replace(".", ","),
-            "shai_fmt": f"{vc:.1f}".replace(".", ","),
-            "rank_fmt": f"{rank} / {len(sub)}" if rank != "—" else "—",
-            "price_fmt": f"{int(price):,}".replace(",", "\u202f") + " SEK",
-            "income_fmt": f"{int(income):,}".replace(",", "\u202f") + " SEK",
-            "unemp_fmt": f"{unemp:.1f}".replace(".", ",") + " %",
-        }
 
     # Load and enrich GeoJSON
     _raw = _load_geojson()
@@ -242,7 +220,15 @@ def _map_html(
         feat["properties"]["SHAI Poäng"] = d.get("shai_fmt", "Saknas")
         feat["properties"]["Z-poäng"] = d.get("z_fmt", "Saknas")
         feat["properties"]["Rang"] = d.get("rank_fmt", "Saknas")
-        feat["properties"]["Medelpris"] = d.get("price_fmt", "Saknas")
+        thin = bool(d.get("thin"))
+        feat["properties"]["Medelpris"] = (
+            d.get("price_fmt", "Saknas")
+            + (f" ({L('pc.fa_forsaljningar')})" if thin else "")
+        )
+        feat["properties"][L("pc.tooltip_underlag")] = d.get("sales_fmt", "—")
+        # Read by the style function; a dashed edge carries the same caveat
+        # as the word, for a reader scanning rather than hovering.
+        feat["properties"]["_thin"] = thin
         feat["properties"]["Medianinkomst"] = d.get("income_fmt", "Saknas")
         feat["properties"]["Arbetslöshet"] = d.get("unemp_fmt", "Saknas")
         feat["properties"]["_z"] = d.get("z_score", 0.0)
@@ -274,12 +260,20 @@ def _map_html(
 
     def _style(feature: dict) -> dict:
         z_val = feature["properties"].get("_z", 0.0)
-        return {
+        style = {
             "fillColor": colormap(z_val),
             "color": COLORS["text_tertiary"],
             "weight": 0.5,
             "fillOpacity": 0.82,
         }
+        if feature["properties"].get("_thin", False):
+            # Not a colour. The risk classes already own colour on this map,
+            # and a fourth meaning in the same channel would be unreadable.
+            # A dashed edge says "few sales" without competing with the scale.
+            style["dashArray"] = "3,3"
+            style["weight"] = 1.2
+            style["color"] = COLORS["text_primary"]
+        return style
 
     def _highlight(feature: dict) -> dict:
         return {
@@ -310,11 +304,11 @@ def _map_html(
         tooltip=folium.GeoJsonTooltip(
             fields=[
                 "Kommun", "Riskklass", "SHAI Poäng", "Z-poäng", "Rang",
-                "Medelpris", "Medianinkomst", "Arbetslöshet",
+                "Medelpris", L("pc.tooltip_underlag"), "Medianinkomst", "Arbetslöshet",
             ],
             aliases=[
                 "<b>Kommun</b>", "<b>Riskklass</b>", "SHAI Poäng", "Z-poäng", "Rang",
-                "Medelpris", "Medianinkomst", "Arbetslöshet",
+                "Medelpris", L("pc.tooltip_underlag"), "Medianinkomst", "Arbetslöshet",
             ],
             sticky=True,
             style=tooltip_css,
