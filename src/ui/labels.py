@@ -131,6 +131,35 @@ SWEDISH_LABELS: dict[str, str] = {
     "rv.procentuell_befolkningsforandring_jamfort": "Procentuell befolkningsförändring jämfört med föregående år.",
     "rv.geografisk_fordelning": "Geografisk fördelning",
     "rv.kartlegend_rubrik": "SHAI-poäng (z) · lägre = bättre överkomlighet",
+    # ── Sida 07, Jämför kommuner ──
+    "jf.sidtitel": "Jämför kommuner",
+    "jf.eyebrow": "SIDA 07 · JÄMFÖRELSE",
+    "jf.underrubrik": "Två kommuner sida vid sida, samma år och samma antaganden",
+    "jf.valj_a": "Första kommunen",
+    "jf.valj_b": "Andra kommunen",
+    "jf.samma_kommun": "Välj två olika kommuner för att se en jämförelse.",
+    "jf.antaganden": "Båda sidor räknas likadant: lättnaden från 2026, två medianinkomsttagare, 10 % sparkvot och den räntemarginal SCB observerade {v0}. Sida 04 är där antagandena är en fråga; här är de en konstant, annars jämför man två olika räkningar.",
+    "jf.nyckeltal": "Nyckeltal",
+    "jf.medelpris": "Medelpris småhus",
+    "jf.medianinkomst": "Medianinkomst per person",
+    "jf.hushallsinkomst": "Hushållsinkomst, två inkomster",
+    "jf.kostnadsandel": "Boendekostnad av inkomsten",
+    "jf.rang": "Rang i riket",
+    "jf.riskklass": "Riskklass",
+    "jf.kontantinsats": "Kontantinsats",
+    "jf.ar_att_spara": "År att spara",
+    "jf.manadskostnad": "Månadskostnad",
+    "jf.underlag": "Antal sålda småhus",
+    "jf.rang_rubrik": "Rang över tid",
+    "jf.rang_underrubrik": "Lägre är bättre överkomlighet. Rang 1 av {v0} kommuner.",
+    "jf.rang_axel": "Rang i riket",
+    "jf.ar_axel": "År",
+    "jf.skillnad_rubrik": "Vad skillnaden består av",
+    "jf.skillnad_text": "{v0} har {v1} priset och {v2} inkomsten jämfört med {v3}. Eftersom boendekostnaden följer priset och bärs av inkomsten är det kvoten mellan dem som avgör, inte någon av dem för sig.",
+    "jf.v0_procent_hogre": "{v0} % högre",
+    "jf.v0_procent_lagre": "{v0} % lägre",
+    "jf.osakert": "Medelpriset för {v0} bygger på färre än {v1} försäljningar, så jämförelsen av priser är ungefärlig. Se F19 i Metodologi.",
+    "jf.lank_fran_kommun": "Jämför med en annan kommun",
     # ── Price certainty: the sales count behind each mean (F19) ──
     "pc.antal_forsaljningar": "Antal försäljningar",
     "pc.fa_forsaljningar": "få försäljningar",
@@ -763,7 +792,7 @@ SWEDISH_LABELS: dict[str, str] = {
     **Källor:** Finansinspektionens föreskrifter och allmänna råd fram till mars 2026. Från
     1 april 2026 regleras bolånetak och amortering i lag, som ersatte föreskrifterna.
     """,
-    "mt.6_begransningar_f1f15": "7. Begränsningar (F1–F18)",
+    "mt.6_begransningar_f1f15": "7. Begränsningar (F1–F19)",
     "mt.id_begransning_atgard_f1_kommunal": """
     | ID | Begränsning | Hantering |
     |---|---|---|
@@ -785,6 +814,7 @@ SWEDISH_LABELS: dict[str, str] = {
     | **F16** | Klassgränserna mäts mot samma års fördelning, så antalet kommuner per klass är nästan detsamma varje år. | Antalet visas utan förändringspil. |
     | **F17** | *Stängd oktober 2026.* Räntegolven (A: 0,1, C: 0,5 procentenheter) gjorde att indexnivåerna inte kunde jämföras mellan år. | Formlerna räknar nu med bolåneräntan och multiplicerar med den, så inget golv behövs. |
     | **F18** | Amorteringen räknas som utbetalning, fast den bygger eget kapital; det extra kravet för lån över 4,5 gånger inkomsten ingår inte; lånet hålls på 85 % av priset även efter april 2026. | Version A visar räntebördan utan amortering. Antagandena står i formelbeskrivningen. |
+    | **F19** | Varje pris är medelvärdet av årets småhusförsäljningar i kommunen, och i glesbygd är det en handfull köp. Under 30 försäljningar rör sig medelpriset flera procent mellan år av ren slump. | Antalet publiceras av SCB i samma tabell som priset och finns som `n_sales` i panelen. Kommuner under gränsen märks på kartan, i rankningstabellerna och på Sida 03. Antalet används aldrig som vikt: det skulle göra indexet till ett nationellt genomsnitt i stället för en jämförelse mellan kommuner. |
     """,
     "mt.foljande_valideringskontroller_kors_innan": """
     Varje datauppdatering måste klara följande kontroller:

@@ -163,6 +163,8 @@ if len(latest) > 0:
                     L("pc.kommun_manga", v0=selected_kommun, v1=_n_fmt, v2=selected_year)
                 )
 
+    st.page_link("pages/07_Jamfor_kommuner.py", label=L("jf.lank_fran_kommun"), icon=":material/compare_arrows:")
+
 st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
 
 def _build_projection_chart(
