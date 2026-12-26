@@ -156,6 +156,39 @@ def _clean_construction() -> pd.DataFrame:
     return constr
 
 
+def _clean_sales_count() -> pd.DataFrame | None:
+    """Number of small-house sales per region x year, the price's denominator.
+
+    Source: SCB BO0501 content code BO0501C1 (Antal), Fastighetstyp 220, the
+    same table and filter as the mean price, so the count belongs to exactly
+    the sales the price averages.
+
+    Returns None when the source is absent, like the bostadsrätt cleaner: the
+    panel is still valid without it, every price simply arrives unqualified.
+    Both errors are caught because absence is signalled two ways here, a
+    missing file in the cache and a missing key in the fixtures the tests
+    build the panel from.
+    """
+    try:
+        df = _read("BO0501_sales_count")
+    except (FileNotFoundError, KeyError):
+        return None
+
+    ft_col = "Fastighetstyp_code" if "Fastighetstyp_code" in df.columns else "Fastighetstyp"
+    df = df[df[ft_col] == "220"].copy()
+    region_col = "Region_code" if "Region_code" in df.columns else "Region"
+    time_col = "Tid_code" if "Tid_code" in df.columns else "Tid"
+
+    df = df[[region_col, time_col, "value"]].copy()
+    df.rename(
+        columns={region_col: "region_code", time_col: "year", "value": "n_sales"},
+        inplace=True,
+    )
+    df["year"] = df["year"].astype(int)
+    df["n_sales"] = df["n_sales"].astype("Float64")
+    return df[["region_code", "year", "n_sales"]]
+
+
 def _clean_transaction_price() -> pd.DataFrame:
     """Mean (arithmetic average) transaction price in SEK per region x year.
 

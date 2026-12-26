@@ -35,6 +35,7 @@ from src.data.panel_income import (  # noqa: E402
 
 # Cleaners, split out in the R10 work. Imported by name and re-exported, because
 # `build_all` and the tests both reach for them through this module.
+from src.data.panel_prices import merge_prices  # noqa: E402
 from src.data.clean_sources import (  # noqa: E402
     RAW_DIR,
     _clean_bostadsratt_price,
@@ -48,6 +49,7 @@ from src.data.clean_sources import (  # noqa: E402
     _clean_policy_rate,
     _clean_population,
     _clean_price_index,
+    _clean_sales_count,
     _clean_transaction_price,
     _clean_unemployment,
     _parse_month_tid,
@@ -85,6 +87,7 @@ def build_municipal_panel() -> pd.DataFrame:
     price_idx = _clean_price_index()
     kt = _clean_kt_ratio()
     txn_price = _clean_transaction_price()
+    sales = _clean_sales_count()  # None if BO0501C1 cache missing
     br_price = _clean_bostadsratt_price()  # None if BO0501C cache missing
     unemp = _clean_unemployment()
     pop = _clean_population()
@@ -139,40 +142,14 @@ def build_municipal_panel() -> pd.DataFrame:
     panel["kt_ratio"] = panel["kt_ratio"].fillna(panel["kt_ratio_county"])
     panel.drop(columns=["kt_ratio_county"], inplace=True)
 
-    # --- Merge transaction price (BO0501C2, SEK level) ---
-    muni_txn = txn_price[txn_price["region_code"].isin(municipalities)].copy()
-    panel = panel.merge(
-        muni_txn[["region_code", "year", "transaction_price_sek"]],
-        on=["region_code", "year"], how="left",
+    panel = merge_prices(
+        panel,
+        txn_price=txn_price,
+        sales=sales,
+        br_price=br_price,
+        municipalities=municipalities,
+        counties=counties,
     )
-    # County-level fallback for municipalities without native transaction price
-    county_txn = txn_price[txn_price["region_code"].isin(counties)].copy()
-    county_txn = county_txn.rename(columns={
-        "region_code": "lan_code",
-        "transaction_price_sek": "txn_price_county",
-    })
-    panel = panel.merge(county_txn[["lan_code", "year", "txn_price_county"]],
-                        on=["lan_code", "year"], how="left")
-    panel["has_native_price"] = panel["transaction_price_sek"].notna()
-    panel["transaction_price_sek"] = panel["transaction_price_sek"].fillna(
-        panel["txn_price_county"]
-    )
-    panel.drop(columns=["txn_price_county"], inplace=True)
-
-    # --- Merge bostadsrätt (apartment) transaction price — county level (F11 mitigation) ---
-    # SCB BO0501C only publishes county-level data. Every municipality inherits
-    # its county's mean bostadsrätt price; no municipality-specific data exists.
-    if br_price is not None:
-        county_br = br_price[br_price["region_code"].isin(counties)].copy()
-        county_br = county_br.rename(columns={"region_code": "lan_code"})
-        panel = panel.merge(
-            county_br[["lan_code", "year", "bostadsratt_price_sek"]],
-            on=["lan_code", "year"], how="left",
-        )
-        # Forward-fill BR prices into imputed years (data lags like income)
-        panel = forward_fill_flagged(panel.sort_values(["region_code", "year"]), "region_code")
-    else:
-        panel = panel.assign(bostadsratt_price_sek=np.nan, is_filled_bostadsratt_price=False)
 
     # --- Merge unemployment ---
     unemp_for_join = muni_unemp[["region_code", "year", "unemployment_rate"]]
@@ -214,6 +191,7 @@ def build_county_panel() -> pd.DataFrame:
     price_idx = _clean_price_index()
     kt = _clean_kt_ratio()
     txn_price = _clean_transaction_price()
+    sales = _clean_sales_count()  # None if BO0501C1 cache missing
     br_price = _clean_bostadsratt_price()
     unemp = _clean_unemployment()
     pop = _clean_population()
@@ -300,6 +278,7 @@ def build_national_panel() -> pd.DataFrame:
     price_idx = _clean_price_index()
     kt = _clean_kt_ratio()
     txn_price = _clean_transaction_price()
+    sales = _clean_sales_count()  # None if BO0501C1 cache missing
     br_price = _clean_bostadsratt_price()
     unemp_all = _read("kolada_unemployment_all")
     pop = _clean_population()

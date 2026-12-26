@@ -273,8 +273,42 @@ CPI_CONTRACT = VariableContract(
     benchmarks=(),
 )
 
+SALES_COUNT_CONTRACT = VariableContract(
+    name="n_sales",
+    table_path="BO/BO0501/BO0501B/FastprisSHRegionAr",
+    filters=(
+        ("Fastighetstyp", ("220",)),
+        ("ContentsCode", ("BO0501C1",)),
+    ),
+    expected_title_contains=("Försålda småhus",),
+    expected_value_texts=(
+        ("Fastighetstyp", "220", "permanent"),
+        ("ContentsCode", "BO0501C1", "Antal"),
+    ),
+    unit_of_analysis="region-year",
+    concept="number of permanent small houses sold, the denominator behind the mean price",
+    statistic="count",
+    unit="sales",
+    permitted_operations=(
+        "judge how firmly a mean price is established",
+        "flag a municipality-year whose price rests on few sales",
+    ),
+    forbidden_operations=(
+        "do not read it as housing stock or as a market size: it counts "
+        "transactions in one year, not dwellings",
+        "do not weight the index by it: the index compares municipalities, "
+        "and weighting would quietly turn it into a national aggregate",
+    ),
+    benchmarks=(),
+)
+
 #: Every contract, by panel column. `fetch_all` and the tests iterate this.
 CONTRACTS: dict[str, VariableContract] = {
     c.name: c
-    for c in (INCOME_CONTRACT, TRANSACTION_PRICE_CONTRACT, CPI_CONTRACT)
+    for c in (
+        INCOME_CONTRACT,
+        TRANSACTION_PRICE_CONTRACT,
+        SALES_COUNT_CONTRACT,
+        CPI_CONTRACT,
+    )
 }
