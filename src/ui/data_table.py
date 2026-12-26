@@ -89,7 +89,8 @@ def render_table(
         )
         header_html = (
             '<div class="shai-card-header"><div>'
-            f'<div class="shai-card-title">{title}</div>{subtitle_html}'
+            f'<div class="shai-card-title" role="heading" aria-level="2">{title}</div>'
+            f'{subtitle_html}'
             f"</div>{tag_html}</div>"
         )
 
