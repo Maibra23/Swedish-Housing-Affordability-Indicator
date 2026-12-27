@@ -75,7 +75,7 @@ def page_title(
     <div class="shai-page-header">
         <div>
             <div class="shai-eyebrow">{eyebrow}</div>
-            <div class="shai-page-title">{title}</div>
+            <div class="shai-page-title" role="heading" aria-level="1">{title}</div>
             {"<div class='shai-page-subtitle'>" + subtitle + "</div>" if subtitle else ""}
         </div>
         {year_html}
@@ -200,7 +200,7 @@ def card(title: str, subtitle: str = "", tag: str = "", content: str = "") -> st
     <div class="shai-card">
         <div class="shai-card-header">
             <div>
-                <div class="shai-card-title">{title}</div>
+                <div class="shai-card-title" role="heading" aria-level="2">{title}</div>
                 {"<div class='shai-card-subtitle'>" + subtitle + "</div>" if subtitle else ""}
             </div>
             {tag_html}
@@ -216,7 +216,7 @@ def card_header(title: str, subtitle: str = "", tag: str = "") -> str:
     return f"""
     <div class="shai-card-header">
         <div>
-            <div class="shai-card-title">{title}</div>
+            <div class="shai-card-title" role="heading" aria-level="2">{title}</div>
             {"<div class='shai-card-subtitle'>" + subtitle + "</div>" if subtitle else ""}
         </div>
         {tag_html}
@@ -333,7 +333,7 @@ def purpose_panel(
     items = "".join(f"<li>{item}</li>" for item in when)
     return _compact(f"""
     <div class="shai-purpose">
-        <div class="shai-card-title">{heading}</div>
+        <div class="shai-card-title" role="heading" aria-level="2">{heading}</div>
         <div class="shai-purpose-body">{body}</div>
         <div class="shai-purpose-when-label">{when_label}</div>
         <ul class="shai-purpose-when">{items}</ul>

@@ -42,6 +42,7 @@ PAGES = {
     "04_kontantinsats": "/Kontantinsats",
     "05_scenario": "/Scenario",
     "06_metodologi": "/Metodologi",
+    "07_jamfor_kommuner": "/Jamfor_kommuner",
 }
 VIEWPORTS = {"1440x900": {"width": 1440, "height": 900}, "390x844": {"width": 390, "height": 844}}
 SETTLE_MS = 2500

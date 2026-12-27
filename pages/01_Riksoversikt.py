@@ -22,6 +22,7 @@ import plotly.graph_objects as go
 
 from src.provenance import n_kommuner
 from src.ui.data import load as load_artifact
+from src.indices.price_certainty import MIN_SALES
 from src.ui.cost_panel import render_cost_history
 from src.ui.css import inject_css, COLORS
 from src.ui.sidebar import render_sidebar
@@ -198,6 +199,7 @@ with col_map:
             st.markdown(
                 L("rv.varje_kommun_visas_som_ett_ifyllt_polygon"),
             )
+            st.markdown(L("pc.kart_underlag", v0=MIN_SALES))
 
 with col_hist:
     with st.container(border=True):
@@ -342,6 +344,7 @@ if "z_c" in df_ranked.columns and len(df_ranked) >= 15:
         )
 
     explanation(L("rv.forklaring_tabell", v0=selected_year))
+    st.caption(L("pc.tabell_fotnot", v0=MIN_SALES))
 
     with st.expander(L("rv.om_rankningstabellerna")):
         st.markdown(
