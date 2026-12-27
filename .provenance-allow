@@ -1,8 +1,0 @@
-# Exceptions to scripts/provenance_audit.py, one regular expression per line.
-#
-# The audit exists to catch tool names left in by accident. The README now
-# names one on purpose: the "How AI tools were used" section is a disclosure
-# the project wants, and the audit cannot tell a deliberate statement from a
-# stray byline. Scoped to the sentence that makes the disclosure, so an
-# accidental mention anywhere else, in that same file, is still reported.
-^Claude was used throughout

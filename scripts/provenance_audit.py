@@ -15,7 +15,7 @@ To run it automatically before every push:
 
 Vendor patterns are stored ROT13-encoded so that this file does not report
 itself. Ordinary programming terms (database cursors, CSS cursor properties,
-pagination cursors, OpenAI-compatible API clients) are not reported.
+pagination cursors, vendor-compatible API clients) are not reported.
 Add project-specific exceptions, one regular expression per line, to
 .provenance-allow in the repository root.
 """
