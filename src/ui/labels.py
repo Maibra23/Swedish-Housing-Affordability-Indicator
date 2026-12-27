@@ -131,6 +131,14 @@ SWEDISH_LABELS: dict[str, str] = {
     "rv.procentuell_befolkningsforandring_jamfort": "Procentuell befolkningsförändring jämfört med föregående år.",
     "rv.geografisk_fordelning": "Geografisk fördelning",
     "rv.kartlegend_rubrik": "SHAI-poäng (z) · lägre = bättre överkomlighet",
+    # ── Start page: find a kommun in one choice ──
+    "sok.rubrik": "Hitta din kommun",
+    "sok.valj": "Välj kommun",
+    "sok.hjalp": "Börja skriva för att söka bland {v0} kommuner.",
+    "sok.resultat": "{v0} {v1}: boendekostnaden tar {v2} av en hushållsinkomst med två medianinkomsttagare, vilket är {v3} och rang {v4} av {v5} i riket.",
+    "sok.till_kommunanalys": "Öppna kommunanalysen",
+    "sok.till_jamfor": "Jämför med en annan kommun",
+    "sok.ingen_vald": "Välj en kommun för att se dess siffror direkt här.",
     # ── Sida 07, Jämför kommuner ──
     "jf.sidtitel": "Jämför kommuner",
     "jf.eyebrow": "SIDA 07 · JÄMFÖRELSE",
@@ -155,7 +163,7 @@ SWEDISH_LABELS: dict[str, str] = {
     "jf.rang_axel": "Rang i riket",
     "jf.ar_axel": "År",
     "jf.skillnad_rubrik": "Vad skillnaden består av",
-    "jf.skillnad_text": "{v0} har {v1} priset och {v2} inkomsten jämfört med {v3}. Eftersom boendekostnaden följer priset och bärs av inkomsten är det kvoten mellan dem som avgör, inte någon av dem för sig.",
+    "jf.skillnad_text": "{v0} har {v1} pris och {v2} inkomst än {v3}. Eftersom boendekostnaden följer priset och bärs av inkomsten är det kvoten mellan dem som avgör, inte någon av dem för sig.",
     "jf.v0_procent_hogre": "{v0} % högre",
     "jf.v0_procent_lagre": "{v0} % lägre",
     "jf.osakert": "Medelpriset för {v0} bygger på färre än {v1} försäljningar, så jämförelsen av priser är ungefärlig. Se F19 i Metodologi.",

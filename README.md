@@ -5,6 +5,8 @@ and 21 län, built from open SCB, Riksbanken and Kolada data. It answers one que
 **how much of a normal household's income does it take to carry a typical house loan
 here, in this year, compared with everywhere else in Sweden?**
 
+**[Open the live app](https://swedish-housing-affordability-indicator-z3rfy4acf9h2nrwfgjifwy.streamlit.app)**
+
 Version 1.3.0. Python 3.11. Index period 2014 to 2024.
 
 ![Riksöversikt, the national map and the distribution of SHAI scores](docs/img/riksoversikt.png)
@@ -69,28 +71,7 @@ rank the country differently. Bankversion (A) ranks identically to C by construc
 because the rate and the amortisation rule are national, so it shows the size of the
 deduction and amortisation rather than a second opinion: C is **1,17×** A in 2024.
 
-<details>
-<summary><b>Why the formula changed in October 2026</b></summary>
-
-Until October 2026 Version C was `income / (price × max(policy rate − KPI, 0,5))`. It had
-three problems an economist would name at once. Households pay the mortgage rate, not the
-policy rate, and a negative policy rate never meant a negative mortgage rate. KPI prices
-mortgage interest, so a rate rise lifted measured inflation by itself; the Riksbank
-targets KPIF for that reason. And because the real rate sat at or below zero for most of
-2015 to 2023, the 0,5 pp floor bound in nine of eleven years, which made a +2 pp shock cut
-the index by 72 % and the national mean fall 36 % in the one year the floor released.
-
-Switching to the mortgage rate and KPIF inside the same formula would not have fixed it:
-mortgage rate minus KPIF is still under 0,5 pp in seven of the eleven years. The cure was
-the structure. A cash-flow share multiplies by the rate instead of dividing by it, so it
-needs no floor, and the same +2 pp shock now raises Stockholms län's cost by 28 %.
-
-Within each year nothing on the map moved: every municipality-year kept its rank and risk
-class under all three versions, because the old and new values are reciprocals up to a
-national constant. Levels, the projection and the simulator changed. METHODOLOGY section 3
-has the full comparison.
-
-</details>
+The formula changed in October 2026: Version C was a real-rate ratio whose 0,5 pp floor bound in nine years of eleven, so levels could not be compared across years. A cash-flow share multiplies by the mortgage rate instead of dividing by it and needs no floor. Ranks and risk classes did not move. METHODOLOGY section 3 has the comparison.
 
 ## What it does not do
 
@@ -155,18 +136,7 @@ python sql/build_database.py --check     # builds data/shai.duckdb and runs ever
 duckdb data/shai.duckdb                   # or open it in the DuckDB CLI / DBeaver
 ```
 
-| Query | Question | SQL used |
-|---|---|---|
-| [01](sql/queries/01_national_summary.sql) | How affordable is Sweden each year? | `GROUP BY`, `FILTER` |
-| [02](sql/queries/02_least_and_most_affordable.sql) | Least and most affordable kommuner | two `ROW_NUMBER()` windows |
-| [03](sql/queries/03_kommun_history.sql) | One kommun year by year | `LAG` window |
-| [04](sql/queries/04_formula_agreement.sql) | Do formulas B and C agree? | `PIVOT` cross tabulation |
-| [05](sql/queries/05_cash_flow_vs_bank.sql) | How much larger is C than A? | ratio of aggregates |
-| [06](sql/queries/06_largest_change.sql) | Where has it worsened most since 2014? | `FIRST_VALUE`, `LAST_VALUE`, named `WINDOW` |
-| [07](sql/queries/07_lan_summary.sql) | How are strained kommuner spread over the län? | join, `GROUP BY ROLLUP` |
-| [08](sql/queries/08_projection_scenarios.sql) | Each län in 2025 under three rates | `PIVOT` |
-| [09](sql/queries/09_rate_and_index.sql) | How closely does the index follow the rate? | `LAG`, `corr()` window |
-| [10](sql/queries/10_data_quality.sql) | How much rests on imputed inputs? | `FILTER` shares |
+The ten queries in [`sql/queries/`](sql/queries) answer the questions on the pages, from the national summary to data quality, and each one names its own subject in its first comment.
 
 The schema is in [sql/schema.sql](sql/schema.sql): the processed tables, `lan` and `kommun`
 lookup tables, and a `risk_label` macro for the class labels. `tests/test_sql_layer.py`
@@ -192,13 +162,31 @@ belongs to SCB, Riksbanken and Kolada under their own terms.
 
 ## Documentation
 
-To use or change the app:
+- [`docs/ENGINE.md`](docs/ENGINE.md) — how a number reaches the screen
+- [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — formulas, variables, sources, the F1 to F19 limitations
+- [`docs/APP_REFERENCE.md`](docs/APP_REFERENCE.md) — page guide, open risks, map reference
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — deployment and data refresh
+- [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — tokens, chart rules, components
+- [`docs/ADR/`](docs/ADR) — decisions, including what was rejected
 
-| File | Contents |
-|---|---|
-| `docs/ENGINE.md` | How a number reaches the screen: the pipeline, the formulas, and what each page computes |
-| `docs/METHODOLOGY.md` | Formulas, variables, sources, limitations |
-| `docs/APP_REFERENCE.md` | Part I: what each page is for and how to read its results. Part II: known risks carried deliberately. Part III: map implementation reference |
-| `docs/DEPLOYMENT.md` | Deployment, data refresh, file inventory |
-| `docs/DESIGN_SYSTEM.md` | Design tokens, chart rules, component patterns |
-| `docs/ADR/` | Decision records, including what was rejected and why |
+## How AI tools were used
+
+Claude was used throughout: to write code and tests, to refactor, and to draft
+documentation including parts of this file. Everything below was mine.
+
+**What I decided.** The research question and the three index formulas. That Version C,
+the cash-flow share, is the one the site runs on. The move away from the old real-rate
+formula and its 0,5 pp floor, after the floor bound in nine years of eleven. The sources,
+and that municipal rankings may not be weighted by anything. The 30-sale threshold in F19
+is mine; the measurement behind it was produced on request and I chose the conservative
+line over the wider one it also supported.
+
+**What I checked myself.** Every figure quoted in this README against the app. The
+orientation contract, rank 1 = best and higher = worse, on each page after each change.
+The formulas against SCB's and Finansinspektionen's own definitions. The Swedish copy,
+which is my first language and was corrected where a draft read as translation.
+
+**What the tooling does not settle.** A green suite says the code does what the tests
+say, not that the measure is the right one. The limitations register (F1 to F19) is where
+I record what the index cannot tell you, and it is the part of this project I would read
+first.
