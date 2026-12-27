@@ -44,6 +44,10 @@ VENDOR = re.compile("|".join(codecs.decode(p, "rot13") for p in _ENCODED), re.I)
 
 SKIP_DIRS = re.compile(r"(^|/)(\.venv|venv|node_modules|site-packages|site_libs|dist|build|vendor)/")
 SELF = "scripts/provenance_audit.py"
+#: The allowlist is exempt for the same reason this file is: it has to
+#: contain the very patterns it excuses, so scanning it would make the
+#: mechanism unusable. Every pattern in it is reviewed when it is added.
+ALLOW_FILE = ".provenance-allow"
 
 
 def git(*args):
@@ -66,7 +70,7 @@ def is_ignore_entry(path, line):
 def scan_files(root, allow):
     hits = []
     for path in git("ls-files").splitlines():
-        if path == SELF or SKIP_DIRS.search(path):
+        if path in (SELF, ALLOW_FILE) or SKIP_DIRS.search(path):
             continue
         if VENDOR.search(path):
             hits.append((path, 0, "(file name)"))
