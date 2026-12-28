@@ -91,7 +91,7 @@ font and draws it in another: `tests/test_chart_text_fits.py` guards this.
 
 ## 3. Class inventory
 
-Every `.shai-*` class in the composed stylesheet. 104 in total.
+Every `.shai-*` class in the composed stylesheet. 106 in total.
 
 | Class | Purpose |
 |-------|---------|
@@ -188,6 +188,8 @@ Every `.shai-*` class in the composed stylesheet. 104 in total.
 | `.shai-step-text` | Step description. |
 | `.shai-step-title` | Step title. |
 | `.shai-steps` | Pipeline step row. |
+| `.shai-swe-pin` | Ring marking the chosen municipality on the start-page map. |
+| `.shai-swe` | The inline map of Sweden on the start page, 290 paths. |
 | `.shai-table-scroll` | Scroll box around a table whose columns cannot shrink. |
 | `.shai-table` | The one table style. Produced only by `data_table.py` (T3.8). |
 | `.shai-vintage` | Data vintage badge (T3.6). |

@@ -27,6 +27,7 @@ from src.ui.css_purpose import CSS as _PURPOSE
 from src.ui.css_layout import CSS as _LAYOUT
 from src.ui.css_ritning import CSS as _RITNING
 from src.ui.css_responsive import CSS as _RESPONSIVE
+from src.ui.css_swe import CSS as _SWE
 from src.ui.tokens import COLORS, DIVERGING_SCALE
 
 __all__ = ["COLORS", "DIVERGING_SCALE", "GLOBAL_CSS", "inject_css"]
@@ -34,7 +35,7 @@ __all__ = ["COLORS", "DIVERGING_SCALE", "GLOBAL_CSS", "inject_css"]
 # Order is cascade order. Do not sort these.
 GLOBAL_CSS = (
     _LAYOUT + _RITNING + _COMPONENTS + _KPI + _CHARTS + _INTERPRET + _PURPOSE
-    + _LANDING + _RESPONSIVE
+    + _LANDING + _SWE + _RESPONSIVE
 )
 
 
