@@ -90,6 +90,23 @@ with st.container(border=True):
             st.markdown(L("sok.snitt_mening",
                           v0=format_pct(float(_year_rows["version_c"].mean())),
                           v1=len(_names)))
+            # The same three cards as the chosen state, carrying the national
+            # figures. Without them the column ended half way up the map and
+            # the first thing most visitors see was the emptier layout.
+            _lo, _hi = _year_rows["version_c"].min(), _year_rows["version_c"].max()
+            _cells = (
+                (L("sok.snitt"), format_pct(float(_year_rows["version_c"].mean()))),
+                (L("sok.spann"), L("sok.spann_varde",
+                                   v0=format_pct(float(_lo)), v1=format_pct(float(_hi)))),
+                (L("sok.antal_kommuner"), str(len(_names))),
+            )
+            for _col, (_label, _value) in zip(st.columns(3), _cells):
+                with _col:
+                    st.markdown(
+                        f'<div class="shai-card"><div class="shai-kpi-label">{_label}</div>'
+                        f'<div class="shai-kpi-value" style="font-size:19px">{_value}</div></div>',
+                        unsafe_allow_html=True,
+                    )
         else:
             _row = _year_rows[_year_rows["region_name"] == _choice].iloc[0]
             # Through the same builder Sida 07 uses, so the saving time here

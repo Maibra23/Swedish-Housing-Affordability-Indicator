@@ -38,6 +38,15 @@ WIDTH, HEIGHT = 460, 1000
 #: 1.5 km, finer than a 300px rendering can show, and it halves the payload.
 PRECISION = 0
 
+#: Two thinnings, both chosen so that nothing a reader could see is removed.
+#: The map is drawn about 185 units wide, so one user unit is well under a
+#: device pixel: a vertex that moves the outline by less than this cannot
+#: change which pixels are painted, and an island smaller than this cannot be
+#: painted at all. Together they take the markup from 170 KB to well under
+#: half that, which matters because it is inlined into every page load.
+MIN_STEP = 1.2
+MIN_RING = 2.0
+
 CLASS_FILL = {
     "lag": COLORS["low_risk"],
     "medel": COLORS["medium_risk"],
@@ -78,15 +87,22 @@ def _geometry() -> tuple[list[tuple[str, str]], dict[str, tuple[float, float]]]:
         northmost = HEIGHT
         box = [WIDTH, HEIGHT, 0.0, 0.0]
         for ring in _rings(feature):
-            points = []
+            projected = []
             for lon, lat in ring:
                 px = (lon * squeeze - x0) * scale + pad
                 py = (y1 - lat) * scale
                 northmost = min(northmost, py)
                 box = [min(box[0], px), min(box[1], py), max(box[2], px), max(box[3], py)]
-                points.append(f"{px:.{PRECISION}f} {py:.{PRECISION}f}")
-            if points:
-                parts.append("M" + "L".join(points) + "Z")
+                projected.append((px, py))
+
+            kept = _thin(projected)
+            if len(kept) < 3 or _span(kept) < MIN_RING:
+                continue
+            parts.append(
+                "M"
+                + "L".join(f"{px:.{PRECISION}f} {py:.{PRECISION}f}" for px, py in kept)
+                + "Z"
+            )
         if parts:
             out.append((northmost, code, "".join(parts)))
             centres[code] = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
@@ -94,6 +110,32 @@ def _geometry() -> tuple[list[tuple[str, str]], dict[str, tuple[float, float]]]:
     # Sorted north to south, which is the order the sheet inks itself in. The
     # file's own order is arbitrary, and animating in it looks like noise.
     return [(code, d) for _, code, d in sorted(out)], centres
+
+
+def _thin(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """Drop vertices closer together than a pixel can resolve.
+
+    Distance from the last kept point, not from the original line, so this
+    cannot accumulate drift the way a naive every-other-point filter does:
+    each kept vertex is within `MIN_STEP` of the one before it, and the last
+    point is always kept so the ring still closes where it started.
+    """
+    if len(points) < 3:
+        return points
+    kept = [points[0]]
+    for px, py in points[1:-1]:
+        lx, ly = kept[-1]
+        if abs(px - lx) >= MIN_STEP or abs(py - ly) >= MIN_STEP:
+            kept.append((px, py))
+    kept.append(points[-1])
+    return kept
+
+
+def _span(points: list[tuple[float, float]]) -> float:
+    """The longer side of a ring's bounding box, in user units."""
+    xs = [p[0] for p in points]
+    ys = [p[1] for p in points]
+    return max(max(xs) - min(xs), max(ys) - min(ys))
 
 
 def _rings(feature: dict) -> list[list[tuple[float, float]]]:

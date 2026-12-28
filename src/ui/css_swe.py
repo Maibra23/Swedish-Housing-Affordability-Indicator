@@ -45,12 +45,20 @@ CSS = """
     to   { r: 16; opacity: 1; }
 }
 
-/* Below the breakpoint the columns stack and the map comes first, which is
-   the point of a map-led opening: the shape of the country says what the site
-   is about before any control does. It is kept short enough that the selector
-   is still reachable without a long scroll. */
+/* Below the breakpoint the columns stack, and the control goes first. The
+   map leads on a desktop, where it sits beside the answer and costs nothing
+   to look at; stacked on a phone it would be 300px of scrolling before the
+   reader reaches the thing they came to use. The order is scoped to the row
+   that actually holds a map, so every other two-column layout on the site
+   keeps the order it was written in. */
 @media (max-width: 640px) {
-    .shai-swe svg { max-height: 300px; }
+    .shai-swe svg { max-height: 260px; }
+    /* The child combinator is load-bearing. Without it the rule also matched
+       the first of the three cards nested inside the text column, which is a
+       descendant of the same row, and sent that card to the bottom. */
+    [data-testid="stHorizontalBlock"]:has(.shai-swe) > [data-testid="stColumn"]:first-child {
+        order: 2;
+    }
 }
 
 /* An entrance animation is decoration. Readers who have asked for less motion
